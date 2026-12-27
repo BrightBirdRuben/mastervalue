@@ -4,6 +4,7 @@
 import crypto from "node:crypto";
 import { stuurMail, mailOpmaak, brevoKlaar, bewaarContact, esc } from "@/src/lib/brevo";
 import { PRODUCTEN, incl, euro } from "@/src/lib/producten";
+import { bewaarBestelling, heeftDatabase } from "@/src/lib/opslag";
 
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 const kort = (s, n = 200) => String(s ?? "").trim().slice(0, n);
@@ -41,6 +42,11 @@ export async function POST(req) {
   const bedragExcl = prod.excl;
   const bedragIncl = incl(bedragExcl);
 
+  // 0. Bestelling bewaren (voor het beheer en de knop "Betaald → toegang geven")
+  if (heeftDatabase) {
+    await bewaarBestelling({ nr, product: b.product, ...d, bedragExcl, bedragIncl, status: "open", aangemaakt: new Date().toISOString() }).catch((e) => console.error("Bestelling niet bewaard", e.message));
+  }
+
   // 1. Facturatiegegevens naar MASTER VALUE
   const rij = (l, w) => `<tr><td style="padding:4px 12px 4px 0;color:#6b6760">${l}</td><td style="padding:4px 0"><b>${esc(w)}</b></td></tr>`;
   const intern = await stuurMail({
@@ -52,7 +58,8 @@ export async function POST(req) {
       ${rij("Naam", `${d.voornaam} ${d.naam}`)}${rij("E-mail", d.email)}${rij("Telefoon", d.telefoon || "—")}
       ${rij("Bedrijf", d.bedrijf)}${rij("Btw-nummer", d.btw)}${rij("Adres", `${d.straat}, ${d.postcode} ${d.gemeente}, ${d.land}`)}
       ${rij("Opmerking", d.opmerking || "—")}</table>
-      <p>Online betaling is nog niet actief: stuur de klant de betaalgegevens en maak na betaling de toegang aan in het beheer.</p>`,
+      <p>Online betaling is nog niet actief: stuur de klant de betaalgegevens. Na betaling klikt u in het beheer bij deze bestelling op <b>Betaald → toegang geven</b>:
+      <a href="${esc(new URL(req.url).origin)}/beheer/">${esc(new URL(req.url).origin)}/beheer/</a></p>`,
   });
   if (!intern.ok) {
     return Response.json({ ok: false, fout: "De bestelling kon niet verstuurd worden. Probeer opnieuw of mail ons." }, { status: 502 });

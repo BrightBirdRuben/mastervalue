@@ -1,8 +1,8 @@
 import "@/src/scan/globals.css";
 
 export const metadata = {
-  title: "Gratis Self Value Scan",
-  description: "Doe de gratis Self Value Scan: twaalf domeinen, ongeveer twaalf minuten, met meteen uw rapport en drie prioriteiten.",
+  title: "Gratis Value Scan Essentie",
+  description: "Doe de gratis Value Scan Essentie: twaalf domeinen, ongeveer twaalf minuten, met meteen uw rapport en drie prioriteiten.",
   alternates: { canonical: "/scan/" },
 };
 

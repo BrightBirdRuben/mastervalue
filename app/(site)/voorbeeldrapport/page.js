@@ -2,7 +2,7 @@ import { Balk, SlotCta } from "@/src/site/onderdelen";
 
 export const metadata = {
   title: "Voorbeeldrapport: wat leert u uit de scan?",
-  description: "Bekijk een volledig uitgewerkt rapport van de Self Value Scan voor een fictief productiebedrijf: totaalscore, zwakste domein, knock-outs en eerste acties.",
+  description: "Bekijk een volledig uitgewerkt rapport van de Value Scan Essentie voor een fictief productiebedrijf: totaalscore, zwakste domein, knock-outs en eerste acties.",
   alternates: { canonical: "/voorbeeldrapport/" },
 };
 
@@ -47,10 +47,11 @@ export default function Voorbeeldrapport() {
 
       <section className="mv-sectie">
         <div className="mv-smal">
-          <h2>Zelfscan of validatie?</h2>
+          <h2>Essentie, Compleet of Expert?</h2>
           <p>
             Dit rapport is gebaseerd op de antwoorden van de ondernemer zelf. Een eigenaar die zegt dat zijn team zelfstandig offertes goedkeurt,
-            scoort daar goed. In een <a href="/validatiescan/">validatiescan</a> kijken we na wie de laatste offertes effectief goedkeurde. Pas dan weet
+            scoort daar goed. Dit rapport steunt op 24 van de 107 werkpunten. <a href="/value-scan/#compleet">Value Scan Compleet</a> onderzoekt ze
+            alle 107; in <a href="/value-scan/#expert">Value Scan Expert</a> kijkt een expert na wie de laatste offertes effectief goedkeurde. Pas dan weet
             u wat een koper zal vaststellen.
           </p>
         </div>

@@ -94,7 +94,7 @@ export default function Selfscan() {
       <header className="kop">
         <div className="kop-binnen">
           <a className="merk" href="/" style={{ color: "inherit", textDecoration: "none" }}>Master <span>Value</span></a>
-          <div className="kop-sub">Self Value Scan · The Sellable Company</div>
+          <div className="kop-sub">Value Scan Essentie · The Sellable Company</div>
         </div>
       </header>
       <main>
@@ -177,7 +177,7 @@ export default function Selfscan() {
             <div className="label">Uw rapport</div>
             <h2>Uw scan is klaar</h2>
             <p className="lead">
-              Laat uw naam en e-mailadres achter. U ziet uw rapport meteen op het volgende scherm, en u kunt het als PDF bewaren.
+              Laat uw naam en e-mailadres achter. U ziet uw rapport meteen op het volgende scherm, en we sturen u de link ook per e-mail.
             </p>
             <div className="kaart" style={{ marginTop: 24 }}>
               <div className="veld">
@@ -260,7 +260,7 @@ function Keuzevraag({ vraag, waarde, onKies, rij }) {
 function Intro({ onStart }) {
   return (
     <>
-      <div className="label">Gratis Self Value Scan</div>
+      <div className="label">Value Scan Essentie · gratis</div>
       <h1>Is uw bedrijf verkoopbaar en financierbaar zonder u?</h1>
       <p className="lead">
         De waarde van uw bedrijf telt niet alleen bij een verkoop. Ook wanneer u wilt investeren, uitbreiden of een moeilijk jaar overbruggen,
@@ -278,7 +278,8 @@ function Intro({ onStart }) {
         </ul>
       </div>
       <p className="klein">
-        De scan is vertrouwelijk. We vragen niet naar de naam van uw bedrijf, en de scan geeft geen waarde in euro: een waardering
+        Deze Essentie bevraagt 24 van de 107 werkpunten van de volledige Value Scan. Tijdens het invullen blijven uw antwoorden in uw browser
+        en worden ze nergens opgeslagen. We vragen niet naar de naam van uw bedrijf, en de scan geeft geen waarde in euro: een waardering
         vraagt cijfers en documenten, en geen inschatting.
       </p>
       <div className="knoppen" style={{ justifyContent: "flex-start" }}>

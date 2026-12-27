@@ -38,7 +38,7 @@ export default function Trajecten() {
             ))}
           </div>
           <p className="mv-klein" style={{ marginTop: 18 }}>
-            Welke formule past en met welke domeinen we starten, volgt uit de <a href="/validatiescan/">validatiescan</a>. Looptijd, facturatie en wat
+            Welke formule past en met welke domeinen we starten, volgt uit <a href="/value-scan/#expert">Value Scan Expert</a>. Looptijd, facturatie en wat
             inbegrepen is, leggen we vast in het voorstel.
           </p>
         </div>
@@ -72,7 +72,7 @@ export default function Trajecten() {
         </div>
       </section>
 
-      <SlotCta titel="Welk traject past bij uw bedrijf?" tekst="Een kort gesprek volstaat om te bepalen of een validatie of een traject de juiste volgende stap is." knop={{ href: "/contact/?vraag=traject", tekst: "Bespreek een traject" }} tweede={{ href: "/scan/", tekst: "Eerst de gratis scan" }} />
+      <SlotCta titel="Welk traject past bij uw bedrijf?" tekst="Een kort gesprek volstaat om te bepalen of Value Scan Expert of een traject de juiste volgende stap is." knop={{ href: "/contact/?vraag=traject", tekst: "Bespreek een traject" }} tweede={{ href: "/value-scan/", tekst: "Eerst de Value Scan" }} />
     </>
   );
 }

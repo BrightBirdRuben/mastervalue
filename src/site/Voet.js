@@ -10,11 +10,12 @@ export default function Voet() {
             <p style={{ marginTop: 14 }}>Van ondernemer naar onderneming. Werk aan de waarde, de financierbaarheid en de overdraagbaarheid van uw bedrijf, volgens de methode van <i>The Sellable Company</i>.</p>
           </div>
           <div>
-            <h4>Scans</h4>
+            <h4>Value Scan</h4>
             <ul>
-              <li><a href="/gratis-scan/">Gratis Self Value Scan</a></li>
+              <li><a href="/value-scan/">Value Scan</a></li>
+              <li><a href="/scan/">Gratis Value Scan Essentie</a></li>
               <li><a href="/voorbeeldrapport/">Voorbeeldrapport</a></li>
-              <li><a href="/validatiescan/">Validatiescan</a></li>
+              <li><a href="/bestellen/">Bestellen</a></li>
               <li><a href="/trajecten/">Begeleiding</a></li>
             </ul>
           </div>

@@ -87,7 +87,7 @@
 .ur-kader.rood { border-left-color: var(--rood); background: var(--rood-zacht); }
 .ur-kader p { margin: 4px 0 0; }
 
-.ur-stappen { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 10px 0 16px; }
+.ur-stappen { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin: 10px 0 16px; }
 .ur-stappen > div { border: 1px solid var(--lijn); border-radius: 8px; padding: 16px; }
 .ur-stappen span { font-family: var(--kop); font-size: 7.5pt; letter-spacing: 0.14em; text-transform: uppercase; color: var(--goud); }
 .ur-stappen h3 { margin: 4px 0 2px; font-size: 13pt; }

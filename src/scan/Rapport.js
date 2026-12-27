@@ -2,7 +2,7 @@
 
 import { codeer } from "@/src/lib/codering";
 
-const CTA_URL = process.env.NEXT_PUBLIC_CTA_URL || "/contact/?vraag=validatie";
+const CTA_URL = process.env.NEXT_PUBLIC_CTA_URL || "/contact/?vraag=rapport";
 
 const KOPERTYPE = {
   "Ja, enkele jaren":
@@ -33,7 +33,7 @@ export default function Rapport({ r, antwoorden, naam }) {
   const vloerNrs = new Set(r.vloer.map((d) => d.nr));
   const voornaam = (naam || "").trim().split(" ")[0];
   const kortTermijn = antwoorden["E.1"] === "Binnen 2 jaar";
-  const pdfLink = `/scan/rapport/?pdf=1#${codeer(antwoorden)}`;
+  const pdfLink = `/scan/rapport/#${codeer(antwoorden)}`;
 
   return (
     <div>
@@ -43,7 +43,7 @@ export default function Rapport({ r, antwoorden, naam }) {
 
       <a className="verwijzing geen-print" href="#uitgebreid">
         <span>
-          <b>Uw volledige, uitgebreide rapport staat onderaan.</b> Een PDF van ruim 30 pagina's met per domein waarom het telt, wat u eraan
+          <b>Uw volledige, uitgebreide rapport staat onderaan.</b> Ruim 30 pagina's met per domein waarom het telt, wat u eraan
           kunt doen en wat een koper en een bank willen zien.
         </span>
         <span className="pijl" aria-hidden="true">↓</span>
@@ -58,7 +58,7 @@ export default function Rapport({ r, antwoorden, naam }) {
           </h2>
           <p style={{ margin: 0 }}>
             {r.verkoopklaar
-              ? "Geen enkel domein zit onder 50% en u gaf geen knock-out aan. Een validatie met documenten moet dat bevestigen."
+              ? "Geen enkel domein zit onder 50% en u gaf geen knock-out aan. Een toetsing met documenten moet dat bevestigen."
               : `Een bedrijf is pas verkoopklaar als geen enkel domein onder 50% zit en er geen knock-out openstaat. ${
                   r.onder50.length ? `Bij u zitten ${r.onder50.length} van de 12 domeinen onder 50%` : "Geen enkel domein zit onder 50%"
                 }${r.vlaggen.length ? `, en u gaf ${r.vlaggen.length} knock-out${r.vlaggen.length > 1 ? "s" : ""} aan` : ""}.`}
@@ -176,7 +176,7 @@ export default function Rapport({ r, antwoorden, naam }) {
         <div className="kaart">
           <h3>Waarom dit een eerste beeld is</h3>
           <p style={{ margin: 0 }}>
-            Deze scan steunt op uw eigen inschatting, met twee vragen per domein. In de praktijk ligt een zelfscan vaak duidelijk hoger
+            Deze Essentie steunt op uw eigen inschatting, met twee vragen per domein: 24 van de 107 werkpunten. In de praktijk ligt een zelfscan vaak duidelijk hoger
             dan wat een koper met documenten kan vaststellen. De volledige methode telt 107 werkpunten en vraagt per punt een bewijsstuk.
           </p>
         </div>
@@ -189,20 +189,21 @@ export default function Rapport({ r, antwoorden, naam }) {
           Het uitgebreide rapport werkt elk domein uit op basis van <i>The Sellable Company</i>: waarom een koper en een bank naar dit punt
           kijken, wat u concreet kunt doen, welk bewijs ze willen zien, en wat een volledige scan nog onderzoekt.
         </p>
-        <a className="knop goud" href={pdfLink} target="_blank" rel="noopener">Download het uitgebreide rapport (PDF)</a>
+        <a className="knop goud" href={pdfLink} target="_blank" rel="noopener">Open het uitgebreide rapport</a>
       </div>
 
       <div className="cta">
-        <h2>Van zelfscan naar zekerheid</h2>
+        <h2>Van Essentie naar het volledige beeld</h2>
         <p>
-          In een validatiescan toetsen we uw bedrijf met cijfers en documenten op alle 107 werkpunten. U krijgt een gevalideerde score,
-          de knock-outs, het kopertype dat past, en een werkboek op maat voor de komende jaren.
+          <b>Value Scan Compleet</b> (€ 495 excl. btw) onderzoekt alle 107 werkpunten in uw eigen dossier, met het volledige boek en een jaar
+          opvolging. Bij <b>Value Scan Expert</b> (€ 1.500 excl. btw) toetst een expert van MASTER VALUE uw antwoorden aan uw cijfers en documenten.
         </p>
-        <a className="knop goud geen-print" href={CTA_URL}>Bespreek uw rapport</a>
+        <a className="knop goud geen-print" href="/value-scan/#compleet">Bekijk Compleet en Expert</a>{" "}
+        <a className="knop licht geen-print" href={CTA_URL}>Bespreek uw rapport</a>
       </div>
 
       <div className="knoppen geen-print" style={{ justifyContent: "flex-start" }}>
-        <a className="knop licht" href={pdfLink} target="_blank" rel="noopener">Download het uitgebreide rapport (PDF)</a>
+        <a className="knop licht" href={pdfLink} target="_blank" rel="noopener">Open het uitgebreide rapport</a>
       </div>
 
       <p className="voet">

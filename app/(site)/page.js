@@ -1,5 +1,5 @@
 import { Fragment, SlotCta } from "@/src/site/onderdelen";
-import { PIJLERS, MASTER_MA } from "@/src/site/data";
+import { PIJLERS, MASTER_MA, NIVEAUS } from "@/src/site/data";
 
 export const metadata = {
   title: { absolute: "Bedrijfswaarde verhogen en uw kmo verkoopklaar maken | MASTER VALUE" },
@@ -11,17 +11,17 @@ export default function Home() {
     <>
       <section className="mv-wrap mv-hero">
         <div>
-          <span className="mv-note">The Sellable Company · Self Value Scan</span>
+          <span className="mv-note">The Sellable Company · Value Scan</span>
           <h1>Hoe sterk is uw onderneming zonder u?</h1>
           <p className="mv-lead">
             Uw klanten kennen u. Uw medewerkers rekenen op u. Maar wat gebeurt er met offertes, planning en belangrijke beslissingen als u een
             maand weg bent? Ontdek waar uw onderneming al zelfstandig draait, en welke drie verbeteringen eerst aandacht verdienen.
           </p>
           <div className="mv-acties">
-            <a className="mv-btn" href="/scan/">Start de gratis Self Value Scan</a>
-            <a className="mv-link" href="/voorbeeldrapport/">Bekijk een voorbeeldrapport</a>
+            <a className="mv-btn" href="/scan/">Start de gratis Value Scan</a>
+            <a className="mv-link" href="/value-scan/">Vergelijk Essentie, Compleet en Expert</a>
           </div>
-          <p className="mv-onder-knop">Circa 12 minuten · 12 domeinen · geen verkoopverplichting</p>
+          <p className="mv-onder-knop">Gratis · circa 12 minuten · 12 domeinen · rapport via e-mail</p>
         </div>
         <Fragment />
       </section>
@@ -41,7 +41,7 @@ export default function Home() {
               <p>Een bank kijkt met dezelfde ogen als een koper: voorspelbare winst, cash die klopt, cijfers die u kunt uitleggen.</p>
               <span className="mv-link">Wat uw bank wil begrijpen</span>
             </a>
-            <a className="mv-card mv-kaart-link" href="/validatiescan/">
+            <a className="mv-card mv-kaart-link" href="/value-scan/#expert">
               <h3>“Zou een koper over enkele jaren mijn prijs aanvaarden?”</h3>
               <p>Een koper betaalt voor wat hij kan controleren. Laat zien welke resultaten aantoonbaar zijn, en welke risico’s hij zal onderzoeken.</p>
               <span className="mv-link">Laat uw antwoorden toetsen</span>
@@ -83,37 +83,28 @@ export default function Home() {
               De onderneming wijst voor elk van die klanten een tweede vaste contactpersoon aan. De eigenaar neemt die persoon mee naar het
               volgende gesprek en stelt hem voor. Na drie maanden meet ze hoeveel hernieuwingen en bestellingen zelfstandig afgehandeld worden.
             </p>
-            <p className="mv-klein">Dit is een illustratie van een werkpunt uit domein 4, geen gerealiseerd klantresultaat.</p>
+            <p className="mv-klein">Dit is een illustratie van een werkpunt uit domein 4.</p>
           </div>
         </div>
       </section>
 
       <section className="mv-sectie">
         <div className="mv-wrap">
-          <span className="mv-note">Hoe ver wilt u gaan?</span>
-          <h2>Zelf invullen, laten toetsen of begeleid uitvoeren</h2>
-          <div className="mv-grid mv-grid-3" style={{ marginTop: 28 }}>
-            <div className="mv-card">
-              <span className="mv-note">Gratis</span>
-              <h3>Self Value Scan</h3>
-              <p>24 vragen over twaalf domeinen. U ziet meteen uw score per domein, de punten waarop een koper kan afhaken en drie prioriteiten.</p>
-              <a className="mv-link" href="/gratis-scan/">Over de gratis scan</a>
-            </div>
-            <div className="mv-card">
-              <span className="mv-note">Vanaf € 1.500 excl. btw</span>
-              <h3>Validatiescan</h3>
-              <p>Alle 107 werkpunten, getoetst aan uw cijfers en documenten. U krijgt een gevalideerd rapport, het kopertype dat past en een voorstel van aanpak.</p>
-              <a className="mv-link" href="/validatiescan/">Over de validatie</a>
-            </div>
-            <div className="mv-card">
-              <span className="mv-note">Vanaf € 1.500 per maand</span>
-              <h3>Begeleiding</h3>
-              <p>Een traject waarin we de werkpunten samen met u en uw team uitvoeren, met elk kwartaal een nieuwe meting.</p>
-              <a className="mv-link" href="/trajecten/">Over de trajecten</a>
-            </div>
+          <span className="mv-note">Value Scan</span>
+          <h2>Kies hoe diep u wilt gaan</h2>
+          <p className="mv-intro">Begin gratis met een eerste beeld, of ga meteen voor de volledige scan, al dan niet getoetst door een expert.</p>
+          <div className="mv-niveaus" style={{ marginTop: 28 }}>
+            {NIVEAUS.map((n) => (
+              <div key={n.id} className={`mv-card mv-niveau${n.id === "compleet" ? " mv-uitgelicht" : ""}`}>
+                <span className="mv-note">{n.prijs}{n.id !== "essentie" ? " excl. btw" : ""}</span>
+                <h3>Value Scan {n.naam}</h3>
+                <p style={{ flex: 1 }}>{n.kort}</p>
+                <a className="mv-link" href={`/value-scan/#${n.id}`}>Meer over {n.naam}</a>
+              </div>
+            ))}
           </div>
           <p className="mv-klein" style={{ marginTop: 20 }}>
-            De scans geven geen waarde in euro. Voor een waardering of een concreet bod kunt u terecht bij{" "}
+            De Value Scan geeft geen waarde in euro. Voor een waardering of een concreet bod kunt u terecht bij{" "}
             <a href={MASTER_MA.waarde}>MASTER M&amp;A</a>.
           </p>
         </div>

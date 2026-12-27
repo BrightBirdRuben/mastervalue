@@ -10,11 +10,11 @@ Next.js 16 · React 19 · gehost op Vercel. Geen database nodig.
 |---|---|
 | `/` | Startpagina |
 | `/methode/` | Vier pijlers, twaalf domeinen (uitklapbaar), score, financierbaarheid |
-| `/gratis-scan/` | Uitleg over de gratis scan |
-| `/scan/` | De scan zelf (24 vragen, rapport op het scherm) |
-| `/scan/rapport/` | Uitgebreid rapport (PDF via afdrukken), niet geïndexeerd |
+| `/value-scan/` | De drie niveaus: Essentie (gratis), Compleet (€ 495), Expert (€ 1.500), met vergelijking |
+| `/scan/` | Value Scan Essentie (24 vragen, rapport op het scherm en per e-mail) |
+| `/scan/rapport/` | Uitgebreid rapport (afdrukken of bewaren als PDF), niet geïndexeerd |
 | `/voorbeeldrapport/` en `/scan/voorbeeld/` | Uitleg en volledig fictief voorbeeldrapport |
-| `/validatiescan/` | Validatiescan vanaf € 1.500 |
+| `/bestellen/` | Bestelformulier Compleet/Expert met facturatiegegevens (`/api/bestelling/`) |
 | `/trajecten/` | Basis € 1.500 · Plus € 2.750 · Intensief € 3.750 per maand |
 | `/the-sellable-company/` | Boek met aanvraagformulier |
 | `/over-ons/`, `/contact/` | Over Ruben, contactformulier (Formspree MV01) |
@@ -25,12 +25,14 @@ Teksten staan in `app/(site)/…/page.js`. Gedeelde gegevens (bedrijfsgegevens, 
 
 ## Hoe de stromen werken
 
-**Gratis scan** → `/api/lead/`: contact op Brevo-lijst `BREVO_LIST_ID`, interne melding naar `NOTIFY_EMAIL`. Het rapport verschijnt altijd, ook als Brevo faalt. Wie de nieuwsbrief aanvinkt, krijgt eerst een bevestigingsmail; pas na de klik komt hij op `BREVO_NEWSLETTER_LIST_ID`.
+**Value Scan Essentie** → `/api/lead/`: contact op Brevo-lijst `BREVO_LIST_ID`, interne melding naar `NOTIFY_EMAIL`, en een mail met de link naar het rapport aan de deelnemer. Het rapport verschijnt altijd, ook als Brevo faalt. Wie de nieuwsbrief aanvinkt, krijgt eerst een bevestigingsmail; pas na de klik komt hij op `BREVO_NEWSLETTER_LIST_ID`.
 
 **Boek** → `/api/boek/` stuurt een bevestigingsmail → klik op `/api/bevestig/` zet het contact op `BREVO_BOOK_LIST_ID` (en eventueel de nieuwsbrieflijst), stuurt een mail met de downloadlink en toont de downloadknop → `/api/boek/download/` levert de PDF.
 - De PDF staat in `private/` en is nooit rechtstreeks bereikbaar.
 - Bevestigingslinks gelden 7 dagen, downloadlinks 30 dagen. Ze zijn versleuteld met `TOKEN_SECRET`; er staan geen leesbare persoonsgegevens in een URL.
 - Een nieuwe versie van het boek: vervang `private/the-sellable-company-de-essentie.pdf` (zelfde naam).
+
+**Bestelling** → `/api/bestelling/`: mail met alle facturatiegegevens naar `ORDER_EMAIL` (of `NOTIFY_EMAIL`) en een bevestiging naar de klant. Online betalen met Mollie volgt in de volgende fase.
 
 **Contact** → rechtstreeks naar Formspree (`https://formspree.io/f/mdezybpg`), daarna `/bedankt/`.
 

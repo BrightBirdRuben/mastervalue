@@ -3,7 +3,8 @@ import teksten from "@/src/data/rapportteksten.json";
 import { domeinen, knockOuts, eigenaarVragen } from "@/src/data/vragen";
 import { bereken } from "@/src/lib/scoring";
 
-const PRIJS_SCAN = "vanaf €1.500";
+const PRIJS_COMPLEET = "€495 excl. btw";
+const PRIJS_EXPERT = "€1.500 excl. btw";
 const FORMULES = [
   { naam: "Basis", prijs: "€1.500", domeinen: 4, voor: "Een bedrijf met een stevige basis, dat gericht werkt aan zijn zwakste domeinen." },
   { naam: "Plus", prijs: "€2.750", domeinen: 6, voor: "Een bedrijf met werk in meerdere domeinen, of een knock-out die eerst moet." },
@@ -25,7 +26,7 @@ const KOPERTYPE = {
   },
   "Weet ik nog niet": {
     titel: "Nog open",
-    tekst: "Of u wilt blijven of vertrekken, bepaalt welke koper realistisch is en welke domeinen het zwaarst wegen. Het is de eerste vraag die we in een validatiescan uitklaren.",
+    tekst: "Of u wilt blijven of vertrekken, bepaalt welke koper realistisch is en welke domeinen het zwaarst wegen. Het is een van de eerste vragen die we in Value Scan Expert uitklaren.",
   },
 };
 
@@ -42,7 +43,7 @@ export default function UitgebreidRapport({ antwoorden, naam, datum, voorbeeld }
       <section className="ur-pagina ur-cover">
         <div className="ur-merk">Master <b>Value</b></div>
         <div>
-          <div className="ur-label">Self Value Scan · Uitgebreid rapport</div>
+          <div className="ur-label">Value Scan Essentie · Uitgebreid rapport</div>
           <h1>Is uw bedrijf verkoopbaar en financierbaar zonder u?</h1>
           <p className="ur-cover-sub">
             Een analyse van uw antwoorden langs de twaalf domeinen die bepalen of een koper wil kopen en een bank wil financieren, op basis van de
@@ -250,16 +251,16 @@ export default function UitgebreidRapport({ antwoorden, naam, datum, voorbeeld }
             €2,9 miljoen, en hij verkocht zijn bedrijf aan een Nederlandse groep.
           </p>
         </div>
-        <h3>Wat de validatiescan toevoegt</h3>
+        <h3>Wat de volledige Value Scan toevoegt</h3>
         <table className="ur-tabel">
-          <thead><tr><th></th><th>Self Value Scan</th><th>Validatiescan</th></tr></thead>
+          <thead><tr><th></th><th>Essentie</th><th>Compleet en Expert</th></tr></thead>
           <tbody>
             <tr><td>Werkpunten</td><td>24 vragen</td><td>Alle 107 werkpunten, plus {aantalAnder} die hier niet gevraagd werden</td></tr>
-            <tr><td>Basis</td><td>Uw inschatting</td><td>Jaarrekeningen, rapportering, contracten, vergunningen en een gesprek van twee uur</td></tr>
-            <tr><td>Knock-outs</td><td>Aangegeven door u</td><td>Gecontroleerd met documenten</td></tr>
+            <tr><td>Basis</td><td>Uw inschatting</td><td>Compleet: uw inschatting per werkpunt. Expert: getoetst aan jaarrekeningen, rapportering, contracten en een gesprek</td></tr>
+            <tr><td>Knock-outs</td><td>Aangegeven door u</td><td>Bij Expert gecontroleerd met documenten</td></tr>
             <tr><td>Kopertype</td><td>Eerste indicatie</td><td>Kopertype en weging per domein</td></tr>
             <tr><td>Kernassets</td><td>Niet gemeten</td><td>De twee of drie punten waarin uw bedrijf uitblinkt, en die een koper wil hebben</td></tr>
-            <tr><td>Resultaat</td><td>Dit rapport</td><td>Gevalideerde score, inschatting van het werk en een werkboek op maat</td></tr>
+            <tr><td>Resultaat</td><td>Dit rapport</td><td>Volledig rapport, het volledige boek en een jaar opvolging; bij Expert een gevalideerde score</td></tr>
           </tbody>
         </table>
       </section>
@@ -278,16 +279,25 @@ export default function UitgebreidRapport({ antwoorden, naam, datum, voorbeeld }
         <div className="ur-stappen">
           <div>
             <span>Stap 1</span>
-            <h3>Validatiescan</h3>
-            <p className="ur-prijs">{PRIJS_SCAN}</p>
+            <h3>Value Scan Compleet</h3>
+            <p className="ur-prijs">{PRIJS_COMPLEET}</p>
             <p>
-              We toetsen uw bedrijf met documenten op alle 107 werkpunten. U krijgt een gevalideerde score, de knock-outs, het kopertype dat past,
-              een inschatting van het werk, en een persoonlijk werkboek met de werkpunten in de juiste volgorde.
+              Alle 107 werkpunten in uw eigen dossier, het volledige boek <i>The Sellable Company</i> en een jaar lang opvolging van uw werkpunten.
+              U vult in op uw tempo; alles wordt bewaard.
             </p>
           </div>
           <div>
-            <span>Stap 2</span>
-            <h3>Master Value</h3>
+            <span>Of meteen</span>
+            <h3>Value Scan Expert</h3>
+            <p className="ur-prijs">{PRIJS_EXPERT}</p>
+            <p>
+              Alles van Compleet, getoetst door een expert van MASTER VALUE aan uw cijfers en documenten. U krijgt een gevalideerde score, het
+              kopertype dat past en een voorstel van aanpak. Hebt u Compleet al, dan wordt de €495 binnen het jaar verrekend.
+            </p>
+          </div>
+          <div>
+            <span>Daarna</span>
+            <h3>Begeleiding</h3>
             <p className="ur-prijs">vanaf €1.500 per maand</p>
             <p>
               Een traject van één tot twee jaar waarin we de werkpunten samen met u en uw team uitvoeren. Eén vast aanspreekpunt, met achter
@@ -300,14 +310,14 @@ export default function UitgebreidRapport({ antwoorden, naam, datum, voorbeeld }
           <tbody>{FORMULES.map((f) => <tr key={f.naam}><td>{f.naam}</td><td>{f.prijs}</td><td>{f.domeinen} domeinen tegelijk</td><td>{f.voor}</td></tr>)}</tbody>
         </table>
         <p className="ur-klein">
-          Welke formule past en met welke domeinen we starten, volgt uit de validatiescan. Is een domein op orde, dan schuift het volgende door. Master Value is niet alleen voor wie wil verkopen. Het is voor elke eigenaar die wil
+          Welke formule past en met welke domeinen we starten, volgt uit Value Scan Expert. Is een domein op orde, dan schuift het volgende door. Master Value is niet alleen voor wie wil verkopen. Het is voor elke eigenaar die wil
           weten wat zijn bedrijf waard is, en die waarde wil laten groeien: voor een verkoop, een opvolging, een financiering, of gewoon voor zichzelf.
         </p>
         <div className="ur-cta">
           <h3>Bespreek uw rapport</h3>
           <p>
-            In een kort, vrijblijvend gesprek overlopen we uw resultaten en bekijken we hoeveel waarde er in uw bedrijf te winnen valt, en of een
-            validatiescan de juiste volgende stap is.
+            In een kort, vrijblijvend gesprek overlopen we uw resultaten en bekijken we hoeveel waarde er in uw bedrijf te winnen valt, en of Compleet of
+            Expert de juiste volgende stap is. Meer op www.mastervalue.be/value-scan.
           </p>
         </div>
         <p className="ur-disclaimer">

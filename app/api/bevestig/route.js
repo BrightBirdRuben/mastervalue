@@ -39,7 +39,7 @@ export async function GET(req) {
       ],
       knop: { tekst: "Download De essentie", url: `${origin}/api/boek/download/?d=${dl}` },
       naKnop: [
-        "De downloadlink blijft dertig dagen geldig. Wilt u weten waar uw eigen bedrijf staat? Doe dan de gratis Self Value Scan op www.mastervalue.be/scan/.",
+        "De downloadlink blijft dertig dagen geldig. Wilt u weten waar uw eigen bedrijf staat? Doe dan de gratis Value Scan op www.mastervalue.be/scan/.",
         "Veel leesplezier,",
       ],
     }),

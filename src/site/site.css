@@ -2,11 +2,11 @@
    Alles is begrensd tot .mv, zodat de scan en het rapport hun eigen stijl houden. */
 
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: #f5f2eb; }
+body { margin: 0; background: #ffffff; }
 
 .mv {
   --ink: #2c2c2c; --gold: #9a7b32; --accent: #70551e; --line: #e8dfc9; --straw: #e8dfc9;
-  --paper: #f5f2eb; --card: #fffdf8; --green: #386337; --risk: #a2412f; --grey: #5f5a52;
+  --paper: #ffffff; --card: #ffffff; --zacht: #f8f6f1; --green: #386337; --risk: #a2412f; --grey: #5f5a52;
   --kop: var(--f-kop, "Montserrat"), Arial, sans-serif;
   --tekst: var(--f-tekst, "Open Sans"), Arial, sans-serif;
   color: var(--ink); background: var(--paper);
@@ -44,7 +44,7 @@ body { margin: 0; background: #f5f2eb; }
 .mv-sectie { padding: clamp(48px, 7vw, 88px) 0; }
 .mv-sectie + .mv-sectie { padding-top: 0; }
 .mv-sectie + .mv-sectie.mv-donker, .mv-sectie + .mv-sectie.mv-vlak { padding-top: clamp(48px, 7vw, 88px); }
-.mv-vlak { background: var(--card); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.mv-vlak { background: var(--zacht); border-top: 1px solid #efeadf; border-bottom: 1px solid #efeadf; }
 .mv-vlak + .mv-sectie, .mv-sectie + .mv-vlak { padding-top: clamp(48px, 7vw, 88px); }
 .mv-donker { background: var(--ink); color: #f5f2eb; }
 .mv-donker h2, .mv-donker h3 { color: #fff; }
@@ -58,7 +58,7 @@ body { margin: 0; background: #f5f2eb; }
 .mv-midden .mv-intro, .mv-midden .mv-lead { margin-left: auto; margin-right: auto; }
 
 /* Kop en navigatie */
-.mv-kop { background: var(--paper); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20; }
+.mv-kop { background: rgba(255,255,255,.96); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20; }
 .mv-kop .mv-wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 72px; }
 .mv-logo { font-family: var(--kop); font-weight: 700; letter-spacing: .18em; font-size: .95rem; color: var(--ink) !important; text-decoration: none; white-space: nowrap; }
 .mv-logo span { color: var(--gold); }
@@ -109,7 +109,7 @@ body { margin: 0; background: #f5f2eb; }
 .mv-voorbeeldlabel { display: inline-block; background: var(--straw); color: var(--accent); font-size: .74rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 4px 10px; border-radius: 99px; }
 
 /* Kaarten en rasters */
-.mv-card { background: var(--card); border: 1px solid var(--line); padding: clamp(22px, 3vw, 34px); border-radius: 14px; }
+.mv-card { background: var(--card); border: 1px solid #e9e3d6; box-shadow: 0 1px 2px rgba(44,44,44,.04); padding: clamp(22px, 3vw, 34px); border-radius: 14px; }
 .mv-card > :last-child { margin-bottom: 0; }
 .mv-card h3 { margin-top: 0; }
 .mv-grid { display: grid; gap: 22px; }
@@ -135,7 +135,7 @@ body { margin: 0; background: #f5f2eb; }
 .mv-pijler { border-top: 3px solid var(--gold); }
 .mv-domeinen { display: grid; gap: 12px; }
 @media (min-width: 820px) { .mv-domeinen { grid-template-columns: repeat(2, 1fr); align-items: start; } }
-.mv details { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 0; }
+.mv details { background: var(--card); border: 1px solid #e9e3d6; border-radius: 12px; padding: 0; }
 .mv details > summary { cursor: pointer; padding: 18px 22px; font-weight: 700; list-style: none; display: flex; gap: 14px; align-items: baseline; color: var(--ink); }
 .mv details > summary::-webkit-details-marker { display: none; }
 .mv details > summary::after { content: "+"; margin-left: auto; color: var(--gold); font-size: 1.3rem; line-height: 1; }
@@ -225,3 +225,16 @@ body { margin: 0; background: #f5f2eb; }
 .mv details.mv-menu[open] > summary { background: var(--ink); color: #fff; }
 .mv details.mv-menu > .mv-menu-paneel { padding: 12px 5% 22px; }
 @media (max-width: 819px) { .mv-boek .mv-omslag { max-width: 220px; } }
+
+/* Value Scan: drie niveaus */
+.mv-niveaus { display: grid; gap: 22px; align-items: stretch; }
+@media (min-width: 900px) { .mv-niveaus { grid-template-columns: repeat(3, 1fr); } }
+.mv-niveau { display: flex; flex-direction: column; }
+.mv-niveau .mv-vinklijst { flex: 1; }
+.mv-niveau .mv-btn { width: 100%; margin-top: 8px; }
+.mv-niveau-label { position: absolute; top: -13px; left: 24px; background: var(--gold); color: #1f1a10; font: 700 .72rem var(--kop); letter-spacing: .1em; text-transform: uppercase; padding: 5px 12px; border-radius: 99px; }
+.mv-vergelijk td:not(:first-child), .mv-vergelijk th:not(:first-child) { text-align: center; }
+.mv-vergelijk td:first-child { font-weight: 600; }
+.mv-ja { color: var(--green); font-weight: 700; }
+.mv-nee { color: #b5ad9c; }
+.mv-anker { scroll-margin-top: 90px; }

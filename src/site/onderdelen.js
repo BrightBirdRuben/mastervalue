@@ -43,7 +43,7 @@ export function DomeinKaarten({ metOefening = true }) {
   );
 }
 
-export function SlotCta({ titel = "Begin bij wat u vandaag kunt zien", tekst, knop = { href: "/scan/", tekst: "Start de gratis scan" }, tweede }) {
+export function SlotCta({ titel = "Begin bij wat u vandaag kunt zien", tekst, knop = { href: "/scan/", tekst: "Start de gratis Value Scan" }, tweede }) {
   return (
     <section className="mv-sectie mv-donker">
       <div className="mv-smal mv-midden">

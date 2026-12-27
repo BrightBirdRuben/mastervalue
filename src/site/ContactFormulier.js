@@ -4,9 +4,10 @@ import { FORMSPREE, BEDRIJF } from "./data";
 
 const VRAGEN = [
   { waarde: "kennismaking", tekst: "Een kennismakingsgesprek" },
-  { waarde: "validatie", tekst: "Een voorstel voor een validatiescan" },
+  { waarde: "expert", tekst: "Value Scan Expert" },
+  { waarde: "compleet", tekst: "Value Scan Compleet" },
   { waarde: "traject", tekst: "Een begeleidingstraject" },
-  { waarde: "rapport", tekst: "Mijn rapport van de gratis scan bespreken" },
+  { waarde: "rapport", tekst: "Mijn rapport van de Value Scan bespreken" },
   { waarde: "boek", tekst: "Het boek" },
   { waarde: "partner", tekst: "Samenwerking als accountant of adviseur" },
   { waarde: "andere", tekst: "Iets anders" },

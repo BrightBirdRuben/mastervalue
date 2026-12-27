@@ -23,12 +23,51 @@ export const MASTER_MA = {
 
 export const NAV = [
   { href: "/methode/", tekst: "Methode" },
-  { href: "/gratis-scan/", tekst: "Gratis scan" },
-  { href: "/validatiescan/", tekst: "Validatiescan" },
+  { href: "/value-scan/", tekst: "Value Scan" },
   { href: "/trajecten/", tekst: "Begeleiding" },
   { href: "/the-sellable-company/", tekst: "Boek" },
   { href: "/over-ons/", tekst: "Over ons" },
   { href: "/contact/", tekst: "Contact" },
+];
+
+// De drie niveaus van de Value Scan. Prijzen excl. btw; de server rekent opnieuw (src/lib/producten.js).
+export const NIVEAUS = [
+  {
+    id: "essentie", naam: "Essentie", volledig: "Value Scan Essentie", prijs: "Gratis", prijsSub: "",
+    kort: "Een eerste beeld in twaalf minuten.",
+    inhoud: [
+      "24 van de 107 werkpunten: twee vragen per domein",
+      "Score per pijler en per domein, met uw zwakste domein",
+      "De knock-outs die een verkoop of financiering tegenhouden",
+      "Drie prioriteiten en een uitgebreid rapport",
+      "Het boek The Sellable Company — De essentie",
+    ],
+    knop: { href: "/scan/", tekst: "Start gratis" },
+  },
+  {
+    id: "compleet", naam: "Compleet", volledig: "Value Scan Compleet", prijs: "€ 495", prijsSub: "excl. btw · eenmalig · één jaar toegang",
+    kort: "De volledige scan, zelf in te vullen in uw eigen omgeving.",
+    inhoud: [
+      "Alle 107 werkpunten in twaalf domeinen",
+      "Uw eigen dossier: invullen in meerdere keren, alles wordt bewaard",
+      "Volledig rapport met kopertype en weging per domein",
+      "Het volledige boek The Sellable Company",
+      "Tools om uw werkpunten op te volgen, een jaar lang",
+    ],
+    knop: { href: "/bestellen/?pakket=compleet", tekst: "Bestel Compleet" },
+  },
+  {
+    id: "expert", naam: "Expert", volledig: "Value Scan Expert", prijs: "€ 1.500", prijsSub: "excl. btw · € 495 van Compleet wordt binnen het jaar verrekend",
+    kort: "Alles van Compleet, getoetst door een expert van MASTER VALUE.",
+    inhoud: [
+      "Alles van Value Scan Compleet",
+      "Een expert toetst uw antwoorden aan uw cijfers en documenten",
+      "Gesprek over de verschillen en uw prioriteiten",
+      "Gevalideerd rapport, naast uw eigen inschatting",
+      "Voorstel van aanpak: welke domeinen eerst, en welke begeleiding past",
+    ],
+    knop: { href: "/bestellen/?pakket=expert", tekst: "Kies Expert" },
+  },
 ];
 
 export const PIJLERS = [

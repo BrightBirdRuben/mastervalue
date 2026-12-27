@@ -3,6 +3,12 @@ const nextConfig = {
   trailingSlash: true,
   // De PDF van het boek staat buiten /public en wordt alleen via de downloadroute geleverd.
   outputFileTracingIncludes: { "/api/boek/download": ["./private/**"] },
+  async redirects() {
+    return [
+      { source: "/gratis-scan/", destination: "/value-scan/", permanent: true },
+      { source: "/validatiescan/", destination: "/value-scan/#expert", permanent: true },
+    ];
+  },
   async headers() {
     const geenIndex = [{ key: "X-Robots-Tag", value: "noindex, nofollow" }];
     return [

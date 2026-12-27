@@ -52,7 +52,7 @@ export default function Methode() {
             <span className="mv-note">Hoe de score werkt</span>
             <h2>De zwakste schakel weegt het zwaarst</h2>
             <p>
-              In de gratis scan beantwoordt u twee vragen per domein, met telkens 0, 1 of 2 punten. Per domein zijn er dus vier punten te halen,
+              In de gratis Value Scan Essentie beantwoordt u twee vragen per domein, met telkens 0, 1 of 2 punten. Per domein zijn er dus vier punten te halen,
               in totaal 48. Een pijler is het gemiddelde van zijn domeinen.
             </p>
             <p>

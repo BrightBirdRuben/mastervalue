@@ -14,12 +14,12 @@ export default function Kop() {
           {NAV.map((n) => <a key={n.href} href={n.href} aria-current={actief(n.href)}>{n.tekst}</a>)}
         </nav>
         <div className="mv-kop-acties">
-          <a className="mv-btn" href="/scan/">Start gratis scan</a>
+          <a className="mv-btn" href="/scan/">Gratis Value Scan</a>
           <details className="mv-menu">
             <summary aria-label="Menu openen">Menu</summary>
             <nav className="mv-menu-paneel" aria-label="Menu">
               {NAV.map((n) => <a key={n.href} href={n.href} aria-current={actief(n.href)}>{n.tekst}</a>)}
-              <a className="mv-btn" href="/scan/">Start de gratis scan</a>
+              <a className="mv-btn" href="/scan/">Start de gratis Value Scan</a>
             </nav>
           </details>
         </div>

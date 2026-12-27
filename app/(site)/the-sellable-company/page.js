@@ -68,8 +68,8 @@ export default function Boek() {
               <b>De essentie</b> is de verkorte versie: de methode, de twaalf domeinen en de kern van wat een koper onderzoekt. U ontvangt ze gratis.
             </p>
             <p style={{ marginBottom: 0 }}>
-              <b>Het volledige werkboek</b> werkt elk van de 107 werkpunten uit, met aanpak, valkuilen en bewijsstukken. Het is de basis van de
-              <a href="/validatiescan/"> validatiescan</a> en de <a href="/trajecten/">begeleiding</a>.
+              <b>Het volledige werkboek</b> werkt elk van de 107 werkpunten uit, met aanpak, valkuilen en bewijsstukken. U krijgt het bij
+              <a href="/value-scan/#compleet"> Value Scan Compleet</a> en <a href="/value-scan/#expert">Value Scan Expert</a>.
             </p>
           </div>
         </div>

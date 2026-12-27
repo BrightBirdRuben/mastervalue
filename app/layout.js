@@ -8,7 +8,7 @@ export const metadata = {
   metadataBase: new URL("https://www.mastervalue.be"),
   title: { default: "Bedrijfswaarde verhogen en uw kmo verkoopklaar maken | MASTER VALUE", template: "%s | MASTER VALUE" },
   description:
-    "Hoe sterk is uw onderneming zonder u? Doe de gratis Self Value Scan op twaalf domeinen en ontdek welke drie verbeteringen eerst aandacht verdienen.",
+    "Hoe sterk is uw onderneming zonder u? Doe de gratis Value Scan op twaalf domeinen en ontdek welke drie verbeteringen eerst aandacht verdienen.",
   openGraph: { siteName: "MASTER VALUE", locale: "nl_BE", type: "website" },
 };
 

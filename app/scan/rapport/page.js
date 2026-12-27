@@ -15,17 +15,8 @@ export default function RapportPagina() {
       naam = localStorage.getItem("selfscan-naam") || "";
     } catch {}
     setStaat({ klaar: true, antwoorden: decodeer(code), naam });
-    document.title = "Uitgebreid rapport · Self Value Scan · Master Value";
+    document.title = "Uitgebreid rapport · Value Scan Essentie · MASTER VALUE";
   }, []);
-
-  // Met ?pdf=1 opent meteen het venster om de PDF te bewaren.
-  useEffect(() => {
-    if (!staat.klaar || !staat.antwoorden) return;
-    if (new URLSearchParams(window.location.search).get("pdf") === "1") {
-      const t = setTimeout(() => window.print(), 900);
-      return () => clearTimeout(t);
-    }
-  }, [staat]);
 
   if (!staat.klaar) return null;
 
@@ -35,7 +26,7 @@ export default function RapportPagina() {
         <div className="label">Uitgebreid rapport</div>
         <h2>Dit rapport kunnen we niet openen</h2>
         <p>De link is onvolledig. Doe de scan opnieuw, of open de link uit uw scan nog eens.</p>
-        <a className="knop goud" href="/scan/">Naar de Self Value Scan</a>
+        <a className="knop goud" href="/scan/">Naar de Value Scan Essentie</a>
       </main>
     );
   }
@@ -45,9 +36,9 @@ export default function RapportPagina() {
       <div className="ur-balkbovenaan geen-print">
         <div>
           <b>Uw uitgebreide rapport</b>
-          <span>Kies bij het afdrukken voor “Opslaan als PDF”.</span>
+          <span>Wilt u het bewaren? Kies bij het afdrukken als printer “Opslaan als PDF”.</span>
         </div>
-        <button className="knop goud" onClick={() => window.print()}>Download als PDF</button>
+        <button className="knop goud" onClick={() => window.print()}>Afdrukken of bewaren als PDF</button>
       </div>
       <main style={{ maxWidth: 900 }}>
         <UitgebreidRapport

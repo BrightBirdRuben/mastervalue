@@ -56,7 +56,7 @@ export async function POST(req) {
     m = await stuurMail({
       aan: process.env.NOTIFY_EMAIL,
       antwoordAan: { email, name: naam },
-      onderwerp: `Nieuwe selfscan: ${naam} · ${samenvatting.totaal}% (${samenvatting.niveau})`,
+      onderwerp: `Nieuwe Value Scan Essentie: ${naam} · ${samenvatting.totaal}% (${samenvatting.niveau})`,
       html: `<h2>Nieuwe Self Value Scan</h2>
         <p><b>${esc(naam)}</b> · ${esc(email)} · ${esc(contact.telefoon || "geen telefoon")}
         ${contact.nieuwsbrief ? "<br>Vroeg de nieuwsbrief aan (bevestigingsmail verstuurd)." : ""}</p>
@@ -69,7 +69,30 @@ export async function POST(req) {
     });
   }
 
-  // 3. Nieuwsbrief: alleen na bevestiging via de link in deze mail.
+  // 3. Rapport per e-mail naar de deelnemer
+  let r = { ok: true };
+  if (rapportLink) {
+    r = await stuurMail({
+      aan: email,
+      naam,
+      onderwerp: "Uw rapport van de Value Scan Essentie",
+      tags: ["mv-rapport"],
+      html: mailOpmaak({
+        aanhef: `Beste ${esc(naam)},`,
+        alineas: [
+          `U hebt de Value Scan Essentie afgerond${samenvatting.totaal !== undefined ? ` met een score van ${esc(samenvatting.totaal)}%` : ""}. Via de knop hieronder opent u uw uitgebreide rapport, met per domein waar u staat en uw drie prioriteiten.`,
+          "Kies één werkpunt en spreek met uw team af wie het opvolgt. Bewaar deze mail: de link is uw persoonlijke rapport.",
+        ],
+        knop: { tekst: "Open mijn rapport", url: rapportLink },
+        naKnop: [
+          "De Essentie bevraagt 24 van de 107 werkpunten. Wilt u het volledige beeld? Bekijk Value Scan Compleet en Expert op www.mastervalue.be/value-scan/.",
+          "Vragen? Antwoord gerust op deze mail.",
+        ],
+      }),
+    });
+  }
+
+  // 4. Nieuwsbrief: alleen na bevestiging via de link in deze mail.
   if (contact.nieuwsbrief) {
     const t = maakToken({ s: "nieuws", e: email, n: naam, b: "scan" }, 24 * 7);
     await stuurMail({
@@ -88,6 +111,6 @@ export async function POST(req) {
     });
   }
 
-  const ok = c.ok && m.ok;
+  const ok = c.ok && m.ok && r.ok;
   return Response.json({ ok }, { status: ok ? 200 : 502 });
 }

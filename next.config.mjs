@@ -2,7 +2,7 @@
 const nextConfig = {
   trailingSlash: true,
   // De PDF van het boek staat buiten /public en wordt alleen via de downloadroute geleverd.
-  outputFileTracingIncludes: { "/api/boek/download": ["./private/**"], "/api/mijn/[token]/boek": ["./private/**"], "/mijn-value-scan": ["./private/**"] },
+  outputFileTracingIncludes: { "/api/boek/download": ["./private/**"], "/api/mijn/[token]/boek": ["./private/**"], "/api/mijn/[token]/sjabloon": ["./private/sjablonen/**"], "/mijn-value-scan": ["./private/**"] },
   async redirects() {
     return [
       { source: "/gratis-scan/", destination: "/value-scan/", permanent: true },

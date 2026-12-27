@@ -277,3 +277,6 @@ a.mv-tool .mv-tool-icoon { background: var(--gold); color: #fff; }
 .mv-dash-expert { margin-top: 24px; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; border-left: 4px solid var(--gold); }
 
 @media (max-width: 420px) { .mv .mv-dash-stappen { grid-template-columns: 1fr; } }
+.mv-tool-icoon.actief { background: var(--gold); color: #fff; }
+.mv-tool-downloads { display: flex; flex-direction: column; gap: 6px; margin-top: auto; }
+.mv-tool { display: flex; flex-direction: column; }

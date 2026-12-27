@@ -32,6 +32,7 @@ export async function PUT(req, { params }) {
       wie: t(w.wie, 120),
       deadline: /^\d{4}-\d{2}-\d{2}$/.test(w.deadline || "") ? w.deadline : "",
       notitie: t(w.notitie, 2000),
+      bewijs: w.bewijs === true,
       bijgewerkt: new Date().toISOString(),
     };
   }

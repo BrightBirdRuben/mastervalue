@@ -6,7 +6,7 @@ import { geldt } from "@/src/lib/volledig-scoring";
 import ACTIES from "@/src/data/acties.json";
 
 const SCORE = { 0: "Nog niet", 1: "Gedeeltelijk", 2: "Op orde", [WEET_NIET]: "Weet ik niet" };
-const LEEG = { status: "open", wie: "", deadline: "", notitie: "" };
+const LEEG = { status: "open", wie: "", deadline: "", notitie: "", bewijs: false };
 
 export default function Werkpunten() {
   const { token } = useParams();
@@ -71,7 +71,7 @@ export default function Werkpunten() {
 
   return (
     <section className="mv-wrap mv-sectie">
-      <a className="mv-klein" href="/mijn-value-scan/">← Mijn Value Scan</a>
+      <a className="mv-klein" href="/mijn-value-scan/">← Mijn Value Scan</a> · <a className="mv-klein" href={`/mijn-value-scan/${token}/jaarplan/`}>Jaarplan</a> · <a className="mv-klein" href={`/mijn-value-scan/${token}/bewijsmap/`}>Bewijsmap</a>
       <span className="mv-note" style={{ display: "block", marginTop: 16 }}>Werkpunten · {d.bedrijf}</span>
       <h1>Van werkpunt naar bewijs</h1>
       <p className="mv-lead">
@@ -129,6 +129,7 @@ export default function Werkpunten() {
                         <div className="mv-veld"><label htmlFor={`w-${w.id}`}>Verantwoordelijke</label><input id={`w-${w.id}`} type="text" value={w.volg.wie} disabled={!d.toegangActief} onChange={(e) => zet(w.id, "wie", e.target.value)} /></div>
                         <div className="mv-veld"><label htmlFor={`d-${w.id}`}>Deadline</label><input id={`d-${w.id}`} type="date" value={w.volg.deadline} disabled={!d.toegangActief} onChange={(e) => zet(w.id, "deadline", e.target.value)} style={{ font: "inherit", padding: "11px 12px", border: "1px solid #b9a984", borderRadius: 6 }} /></div>
                       </div>
+                      <label className="mv-vink"><input type="checkbox" checked={!!w.volg.bewijs} disabled={!d.toegangActief} onChange={(e) => zet(w.id, "bewijs", e.target.checked)} /><span>Bewijsstuk klaar: <i>{w.bewijsstuk}</i></span></label>
                       <div className="mv-veld"><label htmlFor={`n-${w.id}`}>Notitie</label><textarea id={`n-${w.id}`} value={w.volg.notitie} disabled={!d.toegangActief} onChange={(e) => zet(w.id, "notitie", e.target.value)} maxLength={2000} style={{ minHeight: 80 }} /></div>
                     </div>
                   </div>

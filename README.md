@@ -36,6 +36,14 @@ Teksten staan in `app/(site)/…/page.js`. Gedeelde gegevens (bedrijfsgegevens, 
 
 **Contact** → rechtstreeks naar Formspree (`https://formspree.io/f/mdezybpg`), daarna `/bedankt/`.
 
+## Mijn Value Scan en beheer
+
+- **/mijn-value-scan/**: persoonlijke ruimte. Aanmelden met een link per e-mail (15 minuten, één keer bruikbaar; de welkomstmail werkt 7 dagen). Daarna 30 dagen aangemeld.
+  De klant ziet per dossier de volledige scan (`/volledig/<token>/`), het rapport, de werkpunten met aanpak en opvolging (`/mijn-value-scan/<token>/werkpunten/`) en het boek.
+- **/beheer/**: bestellingen en dossiers (wachtwoord `ADMIN_PASSWORD`). Knop **Betaald → toegang geven** maakt het dossier aan (twaalf maanden) en mailt de klant. Dossiers voor Value Scan Expert maakt u daar zelf aan.
+- Het volledige boek: zet het bestand als `private/the-sellable-company-volledig.pdf` in de repository. Zolang het ontbreekt, meldt de ruimte dat het binnenkort volgt.
+- Data in Upstash Redis: `scan:<token>`, `scans`, `bestelling:<nr>`, `bestellingen`, `klant:<email>`.
+
 ## Omgevingsvariabelen (Vercel → Settings → Environment Variables)
 
 | Naam | Waarde |
@@ -47,7 +55,9 @@ Teksten staan in `app/(site)/…/page.js`. Gedeelde gegevens (bedrijfsgegevens, 
 | `BREVO_BOOK_LIST_ID` | nummer van lijst MV_BOEK |
 | `BREVO_NEWSLETTER_LIST_ID` | nummer van lijst MV_NIEUWS |
 | `TOKEN_SECRET` | willekeurige reeks van minstens 32 tekens (bv. uit een wachtwoordgenerator) |
-| `NEXT_PUBLIC_CTA_URL` | optioneel; standaard `/contact/?vraag=validatie` |
+| `NEXT_PUBLIC_CTA_URL` | optioneel |
+| `ADMIN_PASSWORD` | wachtwoord voor /beheer |
+| `KV_REST_API_URL`, `KV_REST_API_TOKEN` | automatisch door Vercel bij het koppelen van Upstash |
 
 `BREVO_API_URL` bestaat alleen voor tests en hoort niet in Vercel.
 

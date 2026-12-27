@@ -239,3 +239,4 @@ body { margin: 0; background: #ffffff; }
 .mv-nee { color: #b5ad9c; }
 .mv-anker { scroll-margin-top: 90px; }
 .mv-form .mv-grid { align-items: start; }
+.mv-kop-acties .mv-link::after { content: none; }

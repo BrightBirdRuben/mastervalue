@@ -71,3 +71,13 @@ ${p("Ruben De Ruyck<br>MASTER VALUE")}
 <tr><td style="padding:16px 28px;border-top:1px solid #e8dfc9;font:12px/1.5 Arial,sans-serif;color:#6b6760">RC2 BV · Aimé Behaeghestraat 15, 8870 Kachtem · BE0469.155.841 · <a href="https://www.mastervalue.be/privacy/" style="color:#70551e">Privacy</a></td></tr>
 </table></td></tr></table></body></html>`;
 }
+
+// Interne melding naar MASTER VALUE (gebruikt door de volledige scan).
+export async function stuurMelding({ onderwerp, html, antwoordAan }) {
+  if (!brevoKlaar() || !process.env.NOTIFY_EMAIL) {
+    console.error("Melding niet verstuurd: Brevo of NOTIFY_EMAIL ontbreekt.");
+    return false;
+  }
+  const r = await stuurMail({ aan: process.env.NOTIFY_EMAIL, onderwerp, html, antwoordAan });
+  return r.ok;
+}

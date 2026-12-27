@@ -9,11 +9,18 @@ export function esc(s) {
 export const brevoKlaar = () => Boolean(process.env.BREVO_API_KEY && process.env.SENDER_EMAIL);
 
 async function oproep(pad, body) {
-  const r = await fetch(`${BREVO}${pad}`, {
-    method: "POST",
-    headers: { "api-key": process.env.BREVO_API_KEY, "Content-Type": "application/json", accept: "application/json" },
-    body: JSON.stringify(body),
-  });
+  let r;
+  try {
+    r = await fetch(`${BREVO}${pad}`, {
+      method: "POST",
+      headers: { "api-key": process.env.BREVO_API_KEY, "Content-Type": "application/json", accept: "application/json" },
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(10000),
+    });
+  } catch (e) {
+    console.error(`Brevo ${pad}: niet bereikbaar (${e.name})`);
+    return { ok: false, status: 0 };
+  }
   if (!r.ok) {
     // Alleen status en foutcode loggen, nooit persoonsgegevens.
     let code = "";

@@ -57,7 +57,7 @@ export const NIVEAUS = [
     knop: { href: "/bestellen/?pakket=compleet", tekst: "Bestel Compleet" },
   },
   {
-    id: "expert", naam: "Expert", volledig: "Value Scan Expert", prijs: "€ 1.500", prijsSub: "excl. btw · € 495 van Compleet wordt binnen het jaar verrekend",
+    id: "expert", naam: "Expert", volledig: "Value Scan Expert", prijs: "€ 1.500", prijsSub: "excl. btw · na een kennismaking · € 495 van Compleet wordt binnen het jaar verrekend",
     kort: "Alles van Compleet, getoetst door een expert van MASTER VALUE.",
     inhoud: [
       "Alles van Value Scan Compleet",
@@ -66,7 +66,7 @@ export const NIVEAUS = [
       "Gevalideerd rapport, naast uw eigen inschatting",
       "Voorstel van aanpak: welke domeinen eerst, en welke begeleiding past",
     ],
-    knop: { href: "/bestellen/?pakket=expert", tekst: "Kies Expert" },
+    knop: { href: "/contact/?vraag=expert", tekst: "Plan een kennismaking" },
   },
 ];
 

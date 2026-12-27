@@ -238,3 +238,4 @@ body { margin: 0; background: #ffffff; }
 .mv-ja { color: var(--green); font-weight: 700; }
 .mv-nee { color: #b5ad9c; }
 .mv-anker { scroll-margin-top: 90px; }
+.mv-form .mv-grid { align-items: start; }

@@ -17,6 +17,7 @@ const RIJEN = [
   ["Opvolging van werkpunten", false, "Eén jaar", "Eén jaar"],
   ["Gesprek met een expert", false, false, true],
   ["Prijs excl. btw", "Gratis", "€ 495", "€ 1.500"],
+  ["Hoe", "Meteen online", "Online bestellen", "Na een kennismaking"],
 ];
 const cel = (w) => (w === true ? <span className="mv-ja" aria-label="ja">✓</span> : w === false ? <span className="mv-nee" aria-label="nee">—</span> : w);
 
@@ -129,8 +130,8 @@ export default function ValueScan() {
               U krijgt alles van Value Scan Compleet. Daarna toetst een expert, bijvoorbeeld Ruben De Ruyck, uw antwoorden aan uw cijfers en stukken.
               We bespreken de verschillen en geven het gevalideerde rapport vrij, met uw eigen inschatting en ons oordeel naast elkaar.
             </p>
-            <p className="mv-klein">Hebt u Value Scan Compleet al? Dan betaalt u binnen het jaar nog € 1.005 excl. btw.</p>
-            <div className="mv-acties"><a className="mv-btn" href="/bestellen/?pakket=expert">Kies Value Scan Expert</a><a className="mv-link" href="/contact/?vraag=expert">Eerst een vraag?</a></div>
+            <p className="mv-klein">Value Scan Expert start met een kennismaking; daarna ontvangt u een voorstel en een factuur. Hebt u Value Scan Compleet al? Dan betaalt u binnen het jaar nog € 1.005 excl. btw.</p>
+            <div className="mv-acties"><a className="mv-btn" href="/contact/?vraag=expert">Plan een kennismaking</a></div>
           </div>
           <div>
             <div className="mv-card">
@@ -145,6 +146,7 @@ export default function ValueScan() {
               </p>
             </div>
             <ol className="mv-stappen" style={{ marginTop: 28 }}>
+              <li><h3>Kennismaking</h3><p>Een gesprek over uw vraag en uw bedrijf. Daarna een voorstel en een factuur.</p></li>
               <li><h3>U vult de volledige scan in</h3><p>In uw eigen omgeving, wanneer het u past.</p></li>
               <li><h3>De expert toetst</h3><p>Per werkpunt antwoord, bewijs en oordeel, met het kopertype dat bij uw plannen past.</p></li>
               <li><h3>Bespreking en rapport</h3><p>We bespreken de verschillen en geven het gevalideerde rapport vrij, met een voorstel van aanpak.</p></li>

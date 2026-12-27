@@ -39,8 +39,9 @@ export default function Voorwaarden() {
         persoonlijk: u mag ze niet doorgeven of delen buiten uw onderneming.
       </p>
       <p>
-        Kiest u binnen twaalf maanden na de aankoop van Value Scan Compleet voor Value Scan Expert, dan wordt het bedrag van Compleet (€ 495 excl. btw)
-        verrekend. Bij Value Scan Expert plannen we de toetsing en het gesprek samen in. Het gevalideerde rapport is een professioneel oordeel op basis
+        Value Scan Compleet bestelt u online; dat kan voorlopig alleen voor ondernemingen met een Belgisch btw-nummer. Value Scan Expert start met
+        een kennismaking en wordt gefactureerd na aanvaarding van ons voorstel. Kiest u binnen twaalf maanden na de aankoop van Value Scan Compleet
+        voor Value Scan Expert, dan wordt het bedrag van Compleet (€ 495 excl. btw) verrekend. Het gevalideerde rapport is een professioneel oordeel op basis
         van de stukken die u bezorgt; het is geen waardering, geen due diligence en geen juridisch of fiscaal advies.
       </p>
       <p>

@@ -15,7 +15,8 @@ export default function Home() {
           <h1>Hoe sterk is uw onderneming zonder u?</h1>
           <p className="mv-lead">
             Uw klanten kennen u. Uw medewerkers rekenen op u. Maar wat gebeurt er met offertes, planning en belangrijke beslissingen als u een
-            maand weg bent? Ontdek waar uw onderneming al zelfstandig draait, en welke drie verbeteringen eerst aandacht verdienen.
+            maand weg bent, en wat ziet uw bank als u krediet vraagt? Ontdek hoe financierbaar, verkoopbaar en overdraagbaar uw onderneming is, en
+            welke drie verbeteringen eerst aandacht verdienen.
           </p>
           <div className="mv-acties">
             <a className="mv-btn" href="/scan/">Start de gratis Value Scan</a>

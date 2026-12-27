@@ -2,9 +2,9 @@ import { DomeinKaarten, SlotCta } from "@/src/site/onderdelen";
 import { PIJLERS, MASTER_MA } from "@/src/site/data";
 
 export const metadata = {
-  title: "Methode: hoe kijkt een koper naar uw bedrijf?",
+  title: "Methode: hoe kijken een koper en uw bank naar uw bedrijf?",
   description:
-    "De methode van The Sellable Company: vier pijlers en twaalf domeinen die een koper en een bank onderzoeken. Met per domein de vraag van de koper en een oefening.",
+    "De methode van The Sellable Company: vier pijlers en twaalf domeinen die een koper en een bank onderzoeken. Financierbaar, verkoopbaar en overdraagbaar, met per domein de vraag van de koper en een oefening.",
   alternates: { canonical: "/methode/" },
 };
 
@@ -13,11 +13,59 @@ export default function Methode() {
     <>
       <section className="mv-wrap mv-sectie">
         <span className="mv-note">Methode</span>
-        <h1>Hoe kijkt een koper naar uw bedrijf?</h1>
+        <h1>Hoe kijken een koper en uw bank naar uw bedrijf?</h1>
         <p className="mv-lead">
-          Een koper betaalt niet voor wat hij ziet, maar voor wat hij kan controleren. Hij onderzoekt twaalf domeinen, gegroepeerd in vier vragen.
-          Een bank stelt bij elke kredietaanvraag grotendeels dezelfde vragen. Daarom werkt de methode ook als u niet wilt verkopen.
+          Een koper betaalt niet voor wat hij ziet, maar voor wat hij kan controleren. Uw bank leent niet op beloftes, maar op cijfers die ze kan
+          volgen. Allebei onderzoeken ze dezelfde twaalf domeinen, gegroepeerd in vier vragen. Daarom werkt de methode ook als u nooit verkoopt.
         </p>
+        <div className="mv-grid mv-grid-3" style={{ marginTop: 32 }}>
+          <div className="mv-card mv-pijler">
+            <span className="mv-note">Uw bank</span>
+            <h3>Financierbaar</h3>
+            <p style={{ marginBottom: 0 }}>Krijgt u krediet voor groei, een investering of een moeilijk jaar, en tegen welke voorwaarden?</p>
+          </div>
+          <div className="mv-card mv-pijler">
+            <span className="mv-note">Een koper</span>
+            <h3>Verkoopbaar</h3>
+            <p style={{ marginBottom: 0 }}>Wil iemand uw bedrijf kopen, en betaalt hij voor wat het waard is, of trekt hij af wat hij niet kan controleren?</p>
+          </div>
+          <div className="mv-card mv-pijler">
+            <span className="mv-note">Uzelf</span>
+            <h3>Overdraagbaar</h3>
+            <p style={{ marginBottom: 0 }}>Draait het bedrijf zonder u: voor een opvolger, een tweede leidinggevende, of gewoon een maand vakantie?</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="mv-sectie mv-donker mv-anker" id="financierbaarheid">
+        <div className="mv-wrap mv-grid mv-grid-2" style={{ alignItems: "start", gap: 48 }}>
+          <div>
+            <span className="mv-note">Financierbaarheid</span>
+            <h2>Uw bank kijkt met dezelfde ogen als een koper</h2>
+            <p>
+              Bijna elke eigenaar heeft een bank nodig: voor een nieuwe machine, een groter kaskrediet, een overname of een moeilijk jaar. En groei kost
+              cash: meer omzet betekent vaak meer voorraad en meer openstaande facturen, nog voor er een euro extra binnenkomt.
+            </p>
+            <p>
+              Een bank wil zien dat u dat ziet aankomen: maandcijfers die kloppen, een kasprognose, een winst die niet afhangt van één klant of van u.
+              Wie dat kan tonen, voert een kredietgesprek met cijfers in plaats van met beloftes, en krijgt betere voorwaarden.
+            </p>
+            <div className="mv-acties"><a className="mv-btn mv-btn-goud" href="/scan/">Test uw financierbaarheid gratis</a><a className="mv-link" href="/value-scan/">Bekijk de Value Scan</a></div>
+          </div>
+          <div>
+            <h3>Wat een bank in de Value Scan terugvindt</h3>
+            <ul className="mv-vinklijst">
+              <li><b>Domein 8 · Winstkwaliteit en rapportering:</b> klopt de winst, en kent u ze elke maand?</li>
+              <li><b>Domein 9 · Balans, cash en financierbaarheid:</b> kasprognose, werkkapitaal, schulden en borgen.</li>
+              <li><b>Domein 10 · Activa en investeringen:</b> wat moet er de komende jaren vervangen worden?</li>
+              <li><b>Domeinen 3 en 4:</b> hangt de omzet aan één klant, of aan u?</li>
+            </ul>
+            <p style={{ marginTop: 18 }}><b>Doe deze maand:</b> zet per maand uw kaspositie na investeringen en aflossingen op een rij, voor de voorbije twaalf maanden. In welke maand was de marge het kleinst, en waarom?</p>
+            <p className="mv-klein">
+              Staat de cash nu al onder druk? Wacht dan niet op een scan: <a href={MASTER_MA.continuiteit}>MASTER M&amp;A Continuïteit</a> helpt bij acute situaties.
+            </p>
+          </div>
+        </div>
       </section>
 
       <section className="mv-sectie mv-vlak">
@@ -68,30 +116,6 @@ export default function Methode() {
             <p>
               Het rapport toont dat signaal vóór de totaalscore, met de vraag wie het contract nakijkt en tegen wanneer. Een percentage is geen
               waardering en geen financieringsoordeel; het helpt u kiezen waar u begint.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section className="mv-sectie" id="financierbaarheid">
-        <div className="mv-wrap mv-grid mv-grid-2" style={{ alignItems: "start" }}>
-          <div>
-            <span className="mv-note">Financierbaarheid</span>
-            <h2>Wat uw bank wil begrijpen</h2>
-            <p>
-              Groei kost cash. Meer omzet betekent vaak meer voorraad en meer openstaande facturen, nog voor er een euro extra binnenkomt. Een bank
-              wil zien dat u dat ziet aankomen: maandcijfers die kloppen, een kasprognose, en een winst die niet afhangt van één klant of van u.
-            </p>
-            <p>
-              Domeinen 8 tot 10 gaan daarover. Wie ze op orde heeft, voert een kredietgesprek met cijfers in plaats van met beloftes.
-            </p>
-          </div>
-          <div className="mv-card">
-            <h3>Doe deze maand</h3>
-            <p>Zet per maand uw kaspositie na investeringen en aflossingen op een rij, voor de voorbije twaalf maanden. In welke maand was de marge het kleinst, en waarom?</p>
-            <p className="mv-klein">
-              Staat de cash nu al onder druk? Wacht dan niet op een scan:{" "}
-              <a href={MASTER_MA.continuiteit}>MASTER M&amp;A Continuïteit</a> helpt bij acute situaties.
             </p>
           </div>
         </div>

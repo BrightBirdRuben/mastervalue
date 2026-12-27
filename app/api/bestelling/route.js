@@ -21,11 +21,16 @@ export async function POST(req) {
   const d = {
     voornaam: kort(b.voornaam, 80), naam: kort(b.naam, 80), email: kort(b.email).toLowerCase(), telefoon: kort(b.telefoon, 40),
     bedrijf: kort(b.bedrijf, 160), btw: kort(b.btw, 30).toUpperCase(), straat: kort(b.straat, 160), postcode: kort(b.postcode, 20),
-    gemeente: kort(b.gemeente, 80), land: kort(b.land, 60) || "België", opmerking: kort(b.opmerking, 1000),
+    gemeente: kort(b.gemeente, 80), land: "België", opmerking: kort(b.opmerking, 1000),
   };
   const verplicht = ["voornaam", "naam", "bedrijf", "btw", "straat", "postcode", "gemeente"];
   if (!prod || !EMAIL.test(d.email) || verplicht.some((k) => !d[k]) || !b.voorwaarden) {
     return Response.json({ ok: false, fout: "Niet alle verplichte gegevens zijn ingevuld." }, { status: 400 });
+  }
+  // Online alleen voor Belgische ondernemingen (21% btw); andere landen mailen voor een factuur met verlegde btw.
+  d.btw = d.btw.replace(/\s/g, "");
+  if (!/^BE0?[01]\d{3}\.?\d{3}\.?\d{3}$/.test(d.btw)) {
+    return Response.json({ ok: false, fout: "Online bestellen kan voorlopig alleen met een Belgisch btw-nummer. Mail ons voor een factuur met verlegde btw." }, { status: 400 });
   }
   if (!brevoKlaar() || !process.env.NOTIFY_EMAIL) {
     console.error("Bestelling: BREVO_API_KEY, SENDER_EMAIL of NOTIFY_EMAIL ontbreekt.");
@@ -47,7 +52,6 @@ export async function POST(req) {
       ${rij("Naam", `${d.voornaam} ${d.naam}`)}${rij("E-mail", d.email)}${rij("Telefoon", d.telefoon || "—")}
       ${rij("Bedrijf", d.bedrijf)}${rij("Btw-nummer", d.btw)}${rij("Adres", `${d.straat}, ${d.postcode} ${d.gemeente}, ${d.land}`)}
       ${rij("Opmerking", d.opmerking || "—")}</table>
-      ${b.product === "expert-upgrade" ? "<p><b>Upgrade:</b> de klant geeft aan Compleet in de voorbije twaalf maanden gekocht te hebben. Controleer dit.</p>" : ""}
       <p>Online betaling is nog niet actief: stuur de klant de betaalgegevens en maak na betaling de toegang aan in het beheer.</p>`,
   });
   if (!intern.ok) {
@@ -66,7 +70,6 @@ export async function POST(req) {
         `Bedankt voor uw bestelling van <b>${esc(prod.naam)}</b> voor ${esc(d.bedrijf)}.`,
         `Bedrag: ${euro(bedragExcl)} excl. btw (${euro(bedragIncl)} incl. 21% btw). Uw referentie: ${esc(nr)}.`,
         "U ontvangt binnen één werkdag de betaalgegevens. Zodra de betaling binnen is, krijgt u uw persoonlijke toegang tot de volledige scan en het boek. De toegang loopt een jaar.",
-        b.product !== "compleet" ? "Voor Value Scan Expert nemen we ook contact met u op om de toetsing en het gesprek in te plannen." : "",
       ].filter(Boolean),
       naKnop: ["Vragen? Antwoord gerust op deze mail."],
     }),

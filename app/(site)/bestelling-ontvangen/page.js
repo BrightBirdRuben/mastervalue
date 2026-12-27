@@ -7,7 +7,7 @@ export default function BestellingOntvangen() {
       <p className="mv-lead">We hebben uw bestelling goed ontvangen en sturen u een bevestiging per e-mail.</p>
       <p>
         U ontvangt binnen één werkdag de betaalgegevens. Zodra de betaling binnen is, krijgt u uw persoonlijke toegang tot de volledige scan en het
-        boek. Bij Value Scan Expert nemen we ook contact op om de toetsing in te plannen.
+        boek.
       </p>
       <p>Vragen? Bel <a href="tel:+32475954681">+32 475 95 46 81</a> of mail <a href="mailto:deruyck@masterma.be">deruyck@masterma.be</a>.</p>
     </section>

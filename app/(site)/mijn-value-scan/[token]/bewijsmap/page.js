@@ -38,7 +38,8 @@ export default function Bewijsmap() {
           </div>
         ))}
       </div>
-      <p className="mv-klein" style={{ marginTop: 20 }}>Tip: houd de documenten zelf bij in een gedeelde map met dezelfde nummering (1.1, 1.2, …). Zo is uw dataroom klaar wanneer een koper of uw bank erom vraagt.</p>
+      <p className="mv-klein" style={{ marginTop: 20 }}>Volgende stap: de volledige vragenlijst van een koper. Download de <a href={`/api/mijn/${token}/sjabloon/?bestand=irl`}>IRL (Excel)</a> en de genummerde <a href={`/api/mijn/${token}/sjabloon/?bestand=dataroom`}>mappenstructuur (zip)</a>.</p>
+      <p className="mv-klein">Tip: houd de documenten zelf bij in een gedeelde map met dezelfde nummering (1.1, 1.2, …). Zo is uw dataroom klaar wanneer een koper of uw bank erom vraagt.</p>
     </section>
   );
 }

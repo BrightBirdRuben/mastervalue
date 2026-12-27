@@ -53,7 +53,9 @@ function Dossier({ s, volledigBoek, voornaam }) {
     { titel: "Werkpunten", tekst: "Per open werkpunt de aanpak, met verantwoordelijke, deadline en status.", href: `/mijn-value-scan/${s.token}/werkpunten/`, icoon: "✓" },
     { titel: "Jaarplan", tekst: "Uw open werkpunten verdeeld over vier kwartalen, volgens de methode.", href: `/mijn-value-scan/${s.token}/jaarplan/`, icoon: "◷" },
     { titel: "Bewijsmap", tekst: "De bewijsstukken die een koper of bank wil zien: uw dataroom in opbouw.", href: `/mijn-value-scan/${s.token}/bewijsmap/`, icoon: "▤" },
-    { titel: "Sjablonen", tekst: "Een sjabloon per werkpunt, uit het boek, om het bewijsstuk op te bouwen.", binnenkort: true, icoon: "▦" },
+    { titel: "Dataroom en IRL", tekst: "De vragenlijst die een koper en zijn adviseurs gebruiken (285 items), en een genummerde mappenstructuur om alles in te verzamelen.", icoon: "▦",
+      downloads: [["IRL (Excel)", `/api/mijn/${s.token}/sjabloon/?bestand=irl`], ["Mappenstructuur (zip)", `/api/mijn/${s.token}/sjabloon/?bestand=dataroom`]] },
+    { titel: "Sjablonen per werkpunt", tekst: "Een sjabloon per werkpunt, uit het boek, om het bewijsstuk op te bouwen.", binnenkort: true, icoon: "▤" },
     { titel: "Financierbaarheidstoets", tekst: "Hoeveel krediet kan uw bedrijf dragen, en wat vraagt uw bank?", binnenkort: true, icoon: "€" },
     { titel: "Herscan per kwartaal", tekst: "Meet opnieuw en zie uw score per domein stijgen.", binnenkort: true, icoon: "↻" },
   ];
@@ -126,7 +128,18 @@ function Dossier({ s, volledigBoek, voornaam }) {
 
       <h3 style={{ marginTop: 32 }}>Uw tools</h3>
       <div className="mv-grid mv-grid-3">
-        {tools.map((t) => t.binnenkort ? (
+        {tools.map((t) => t.downloads ? (
+          <div className="mv-card mv-tool" key={t.titel}>
+            <span className="mv-tool-icoon actief" aria-hidden="true">{t.icoon}</span>
+            <h4>{t.titel}</h4>
+            <p className="mv-klein">{t.tekst}</p>
+            {actief ? (
+              <div className="mv-tool-downloads">
+                {t.downloads.map(([label, href]) => <a key={href} className="mv-link" href={href}>↓ {label}</a>)}
+              </div>
+            ) : <p className="mv-klein" style={{ margin: 0 }}>Niet meer beschikbaar na het einde van uw toegang.</p>}
+          </div>
+        ) : t.binnenkort ? (
           <div className="mv-card mv-tool binnenkort" key={t.titel}>
             <span className="mv-tool-icoon" aria-hidden="true">{t.icoon}</span>
             <h4>{t.titel} <span className="mv-voorbeeldlabel" style={{ fontSize: ".62rem", marginLeft: 6 }}>Binnenkort</span></h4>

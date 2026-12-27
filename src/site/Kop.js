@@ -1,0 +1,29 @@
+"use client";
+import { usePathname } from "next/navigation";
+import { NAV } from "./data";
+
+export default function Kop() {
+  const pad = usePathname() || "/";
+  const actief = (href) => (pad.startsWith(href) ? "page" : undefined);
+  return (
+    <header className="mv-kop">
+      <a className="mv-skip" href="#inhoud">Naar de inhoud</a>
+      <div className="mv-wrap">
+        <a className="mv-logo" href="/" aria-label="MASTER VALUE, naar de startpagina">MASTER <span>VALUE</span></a>
+        <nav className="mv-nav" aria-label="Hoofdmenu">
+          {NAV.map((n) => <a key={n.href} href={n.href} aria-current={actief(n.href)}>{n.tekst}</a>)}
+        </nav>
+        <div className="mv-kop-acties">
+          <a className="mv-btn" href="/scan/">Start gratis scan</a>
+          <details className="mv-menu">
+            <summary aria-label="Menu openen">Menu</summary>
+            <nav className="mv-menu-paneel" aria-label="Menu">
+              {NAV.map((n) => <a key={n.href} href={n.href} aria-current={actief(n.href)}>{n.tekst}</a>)}
+              <a className="mv-btn" href="/scan/">Start de gratis scan</a>
+            </nav>
+          </details>
+        </div>
+      </div>
+    </header>
+  );
+}

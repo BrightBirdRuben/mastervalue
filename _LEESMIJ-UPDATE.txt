@@ -1,0 +1,13 @@
+UPDATE mastervalue.be - Mollie, Google Analytics en downloads (28 december 2026)
+Basis: versie van 27 december (met de tool Dataroom en IRL).
+
+Dit pakket bevat alleen de 29 gewijzigde of nieuwe bestanden, in dezelfde mappen als in GitHub.
+Er moet niets verwijderd worden.
+
+Uploaden in GitHub (Add file > Upload files):
+  sleep de mappen app en src en de bestanden .env.example en README.md
+  uit deze map in het venster, en klik op Commit changes.
+  (Samen 29 bestanden: dat past in een upload van maximaal 100.)
+
+Let op: .env.example begint met een punt en is op een Mac soms verborgen.
+Ziet u het niet, dan mag u het overslaan: het is alleen uitleg, geen instelling.

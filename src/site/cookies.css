@@ -1,0 +1,12 @@
+/* Cookiemelding: werkt op alle pagina's, ook buiten de site-opmaak. */
+.mv-cookie { position: fixed; z-index: 1000; left: 16px; right: 16px; bottom: 16px; max-width: 520px; margin-left: auto;
+  background: #fff; color: #2c2c2c; border: 1px solid #e3d3a8; border-radius: 12px; padding: 18px 20px; box-shadow: 0 12px 34px rgba(44,44,44,.18);
+  font-family: var(--f-tekst, "Open Sans", Arial, sans-serif); font-size: .9rem; line-height: 1.5; }
+.mv-cookie p { margin: 0 0 8px; }
+.mv-cookie a { color: #7a5f22; }
+.mv-cookie-knoppen { display: flex; gap: 10px; margin-top: 12px; }
+.mv-cookie-knoppen button { flex: 1; padding: 11px 14px; border-radius: 8px; border: 1.5px solid #2c2c2c; background: #fff; color: #2c2c2c;
+  font: 600 .92rem var(--f-kop, Montserrat, Arial, sans-serif); cursor: pointer; }
+.mv-cookie-knoppen button:hover, .mv-cookie-knoppen button:focus-visible { background: #2c2c2c; color: #fff; }
+.mv-cookieknop { background: none; border: 0; padding: 0; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
+@media print { .mv-cookie { display: none; } }

@@ -87,3 +87,15 @@ Optionele contactattributen in Brevo (Contacts → Settings → Contact attribut
 npm install
 npm run dev
 ```
+
+
+## Betalen met Mollie en Google Analytics (28 december 2026)
+
+- `MOLLIE_API_KEY` in Vercel (Production), daarna Redeploy.
+  - `test_...`: alleen u, aangemeld in `/beheer/`, gaat langs Mollie. Uw bestelling krijgt het kenmerk TEST, telt niet mee en kunt u in het beheer wissen. Bezoekers bestellen zoals vroeger: mail met facturatiegegevens, toegang via "Betaald → toegang geven".
+  - `live_...`: iedereen betaalt online. Na de betaling krijgt de klant automatisch zijn persoonlijke ruimte en welkomstmail; u krijgt een mail "Betaald" met de facturatiegegevens.
+  - Het beheer toont bovenaan of Mollie op live, test, fout of uit staat.
+- Webhook: `/api/mollie/` (met schuine streep). Mollie stuurt alleen een id; de site vraagt de status zelf op en geeft pas toegang als de betaling `paid` is en bedrag (598.95 EUR), bestelnummer en modus kloppen. Een slot in Redis voorkomt dubbele dossiers.
+- `/bestelling-ontvangen/?nr=...` vraagt de status ook zelf op (betaald, wachten, mislukt).
+- `GA_ID` = Measurement ID `G-...`, daarna Redeploy. Cookiemelding met Weigeren/Aanvaarden; "Cookies aanpassen" in de voettekst. Geen meting in de persoonlijke ruimte, het beheer, rapporten en pagina's met een code in het adres. Gebeurtenissen: `scan_afgerond`, `boek_aangevraagd`, `contact_verstuurd`, `bestelling_geplaatst`.
+- Downloads uit `private/` gaan in stukken (`src/lib/download.js`): Vercel weigert antwoorden boven 4,5 MB in één keer.

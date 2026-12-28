@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { FORMSPREE, BEDRIJF } from "./data";
+import { tel } from "@/src/site/meet";
 
 const VRAGEN = [
   { waarde: "kennismaking", tekst: "Een kennismakingsgesprek" },
@@ -56,6 +57,7 @@ export default function ContactFormulier() {
         body: JSON.stringify(data),
       });
       if (!r.ok) throw new Error();
+      tel("contact_verstuurd");
       window.location.href = "/bedankt/";
     } catch {
       setStatus("fout");

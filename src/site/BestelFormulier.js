@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { PRODUCTEN, incl, euro } from "@/src/lib/producten";
 import { BEDRIJF } from "./data";
+import { tel } from "@/src/site/meet";
 
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 const LEEG = {
@@ -42,6 +43,7 @@ export default function BestelFormulier() {
       const r = await fetch("/api/bestelling/", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...v, product: code }) });
       const d = await r.json().catch(() => ({}));
       if (!r.ok || !d.ok) throw new Error(d.fout || "");
+      tel("bestelling_geplaatst");
       if (d.betaalUrl) window.location.href = d.betaalUrl;
       else window.location.href = "/bestelling-ontvangen/";
     } catch (err) {

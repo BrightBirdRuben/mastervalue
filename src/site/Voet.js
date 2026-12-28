@@ -1,4 +1,6 @@
 import { BEDRIJF, MASTER_MA } from "./data";
+import CookieKnop from "./CookieKnop";
+import { GELDIGE_ID } from "./meet";
 
 export default function Voet() {
   return (
@@ -41,7 +43,7 @@ export default function Voet() {
         <div className="mv-voet-onder">
           <span>© {new Date().getFullYear()} {BEDRIJF.merk} is een merk van {BEDRIJF.naam} · {BEDRIJF.kbo}</span>
           <span>
-            <a href="/privacy/">Privacy</a> · <a href="/cookies/">Cookies</a> · <a href="/voorwaarden/">Voorwaarden</a> · <a href="/disclaimer/">Disclaimer</a>
+            <a href="/privacy/">Privacy</a> · <a href="/cookies/">Cookies</a> ·{GELDIGE_ID.test(String(process.env.GA_ID || "").trim()) && <> <CookieKnop /> ·</>} <a href="/voorwaarden/">Voorwaarden</a> · <a href="/disclaimer/">Disclaimer</a>
           </span>
         </div>
       </div>

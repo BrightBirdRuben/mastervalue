@@ -135,3 +135,30 @@ export async function eenmaligGebruikt(nonce, seconden) {
   if (x.kv[`login:${nonce}`]) return true;
   x.kv[`login:${nonce}`] = 1; await schrijfExtra(x); return false;
 }
+
+// Slot om te voorkomen dat twee meldingen tegelijk dezelfde bestelling verwerken (SET NX EX).
+export async function neemSlot(naam, seconden = 60) {
+  if (heeftDatabase) return (await redis("SET", `slot:${naam}`, "1", "NX", "EX", String(seconden))) === "OK";
+  const x = await leesExtra();
+  const nu = Date.now(), k = `slot:${naam}`;
+  if (x.kv[k] && x.kv[k] > nu) return false;
+  x.kv[k] = nu + seconden * 1000; await schrijfExtra(x); return true;
+}
+export async function geefSlotVrij(naam) {
+  if (heeftDatabase) return redis("DEL", `slot:${naam}`);
+  const x = await leesExtra(); delete x.kv[`slot:${naam}`]; await schrijfExtra(x);
+}
+
+// Alleen voor testbestellingen: volledig wissen.
+export async function verwijderBestelling(nr) {
+  if (!/^MV-\d{8}-[0-9A-F]{4}$/.test(nr || "")) return;
+  if (heeftDatabase) { await redis("DEL", `bestelling:${nr}`); await redis("SREM", "bestellingen", nr); return; }
+  const x = await leesExtra(); delete x.kv[`bestelling:${nr}`]; x.sets.bestellingen = (x.sets.bestellingen || []).filter((n) => n !== nr); await schrijfExtra(x);
+}
+
+// Een dossier loskoppelen van een klant (bij het wissen van een testbestelling).
+export async function ontkoppelKlant(email, token) {
+  const k = `klant:${sleutelEmail(email)}`;
+  if (heeftDatabase) return redis("SREM", k, token);
+  const x = await leesExtra(); x.sets[k] = (x.sets[k] || []).filter((t) => t !== token); await schrijfExtra(x);
+}

@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { tel } from "@/src/site/meet";
 
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
@@ -30,6 +31,7 @@ export default function BoekFormulier() {
       });
       const d = await r.json().catch(() => ({}));
       if (!r.ok || !d.ok) throw new Error(d.fout || "");
+      tel("boek_aangevraagd");
       window.location.href = "/boek-aangevraagd/";
     } catch (err) {
       setStatus("fout");

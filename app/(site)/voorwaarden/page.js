@@ -5,7 +5,7 @@ export const metadata = { title: "Gebruiksvoorwaarden", alternates: { canonical:
 export default function Voorwaarden() {
   return (
     <section className="mv-wrap mv-sectie mv-tekst">
-      <span className="mv-note">Laatst bijgewerkt op 27 december 2026</span>
+      <span className="mv-note">Laatst bijgewerkt op 28 december 2026</span>
       <h1>Gebruiksvoorwaarden</h1>
       <p className="mv-lead">Deze voorwaarden gelden voor het gebruik van www.mastervalue.be, de Value Scan en het boek De essentie.</p>
 
@@ -39,7 +39,9 @@ export default function Voorwaarden() {
         persoonlijk: u mag ze niet doorgeven of delen buiten uw onderneming.
       </p>
       <p>
-        Value Scan Compleet bestelt u online; dat kan voorlopig alleen voor ondernemingen met een Belgisch btw-nummer. Value Scan Expert start met
+        Value Scan Compleet bestelt u online; dat kan voorlopig alleen voor ondernemingen met een Belgisch btw-nummer. U betaalt online via Mollie
+        (€ 495 excl. btw, € 598,95 incl. 21% btw) of, als online betalen niet beschikbaar is, via overschrijving na ontvangst van de betaalgegevens.
+        Uw persoonlijke toegang start zodra de betaling bevestigd is; de factuur ontvangt u afzonderlijk per e-mail. Value Scan Expert start met
         een kennismaking en wordt gefactureerd na aanvaarding van ons voorstel. Kiest u binnen twaalf maanden na de aankoop van Value Scan Compleet
         voor Value Scan Expert, dan wordt het bedrag van Compleet (€ 495 excl. btw) verrekend. Het gevalideerde rapport is een professioneel oordeel op basis
         van de stukken die u bezorgt; het is geen waardering, geen due diligence en geen juridisch of fiscaal advies.

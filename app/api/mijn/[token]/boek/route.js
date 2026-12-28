@@ -1,6 +1,5 @@
 // Het boek voor klanten met een actieve toegang. De bestanden staan buiten /public.
-import { readFile } from "node:fs/promises";
-import path from "node:path";
+import { stuurBestand } from "@/src/lib/download";
 import { haalScan } from "@/src/lib/opslag";
 import { magDossier, toegangActief } from "@/src/lib/klant";
 
@@ -15,13 +14,9 @@ export async function GET(req, { params }) {
   if (!(await magDossier(scan)) || !toegangActief(scan)) return Response.redirect(new URL("/mijn-value-scan/", req.url), 303);
   const versie = new URL(req.url).searchParams.get("versie") === "essentie" ? "essentie" : "volledig";
   const [bestand, naam] = BESTANDEN[versie];
-  let pdf;
   try {
-    pdf = await readFile(path.join(process.cwd(), "private", bestand));
+    return await stuurBestand(bestand, naam, "application/pdf");
   } catch {
     return new Response("Het volledige boek wordt binnenkort toegevoegd. U krijgt een mail zodra het klaarstaat.", { status: 404, headers: { "Content-Type": "text/plain; charset=utf-8" } });
   }
-  return new Response(pdf, {
-    headers: { "Content-Type": "application/pdf", "Content-Disposition": `attachment; filename="${naam}"`, "Cache-Control": "private, no-store", "X-Robots-Tag": "noindex" },
-  });
 }

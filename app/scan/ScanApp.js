@@ -5,6 +5,7 @@ import { domeinen, profielVragen, eigenaarVragen } from "@/src/data/vragen";
 import { bereken, zichtbareKnockOuts } from "@/src/lib/scoring";
 import { codeer } from "@/src/lib/codering";
 import Rapport from "@/src/scan/Rapport";
+import { tel } from "@/src/site/meet";
 
 // Stappen: intro, profiel, 12 domeinen, knock-outs, eigenaar, contact, rapport
 const STAPPEN = [
@@ -83,6 +84,7 @@ export default function Selfscan() {
       // Het rapport wordt ook getoond als het versturen mislukt.
     }
     setVerzenden(false);
+    tel("scan_afgerond");
     setStap(stap + 1);
   }
 

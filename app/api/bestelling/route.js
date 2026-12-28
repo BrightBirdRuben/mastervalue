@@ -1,10 +1,15 @@
-// Bestelling van Value Scan Compleet of Expert.
-// Nu: facturatiegegevens naar MASTER VALUE en een bevestiging naar de klant.
-// Later (MOLLIE_API_KEY): betaling aanmaken en de klant doorsturen naar Mollie.
+// Bestelling van Value Scan Compleet.
+// Met Mollie (MOLLIE_API_KEY live_...): bestelling bewaren, betaling aanmaken en de klant doorsturen naar Mollie.
+// Toegang volgt automatisch na betaling (src/lib/betaling.js).
+// Testmodus (test_...): alleen de aangemelde beheerder gaat langs Mollie; zijn bestelling krijgt test: true.
+// Bezoekers bestellen dan zoals zonder Mollie: facturatiegegevens per mail, toegang via het beheer.
 import crypto from "node:crypto";
 import { stuurMail, mailOpmaak, brevoKlaar, bewaarContact, esc } from "@/src/lib/brevo";
 import { PRODUCTEN, incl, euro } from "@/src/lib/producten";
 import { bewaarBestelling, heeftDatabase } from "@/src/lib/opslag";
+import { mollieModus, maakBetaling } from "@/src/lib/mollie";
+import { isBeheerder } from "@/src/lib/beheer-auth";
+import { bestelTabel, SITE } from "@/src/lib/betaling";
 
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 const kort = (s, n = 200) => String(s ?? "").trim().slice(0, n);
@@ -41,25 +46,65 @@ export async function POST(req) {
   const nr = `MV-${new Date().toISOString().slice(0, 10).replace(/-/g, "")}-${crypto.randomBytes(2).toString("hex").toUpperCase()}`;
   const bedragExcl = prod.excl;
   const bedragIncl = incl(bedragExcl);
+  const modus = mollieModus();
+  if (modus === "fout") console.error("MOLLIE_API_KEY is geen geldige live_- of test_-sleutel. Bestellingen lopen zonder Mollie.");
+  const test = modus === "test" && (await isBeheerder());
+  const viaMollie = modus === "live" || test;
+  const origin = new URL(req.url).origin;
+  const b0 = { nr, product: b.product, ...d, bedragExcl, bedragIncl, status: "open", aangemaakt: new Date().toISOString(), ...(test ? { test: true } : {}) };
 
-  // 0. Bestelling bewaren (voor het beheer en de knop "Betaald → toegang geven")
+  // 0. Bestelling bewaren (voor het beheer, de betaalbevestiging en de knop "Betaald → toegang geven")
+  if (viaMollie) {
+    // Met Mollie moet het bewaren lukken: anders kan de betaling niet aan de bestelling gekoppeld worden.
+    if (!heeftDatabase) {
+      console.error("Bestelling met Mollie zonder database: koppel Upstash Redis aan het Vercel-project.");
+      return Response.json({ ok: false, fout: "Bestellen lukt nu niet. Mail ons uw bestelling." }, { status: 503 });
+    }
+    try {
+      await bewaarBestelling(b0);
+      const p = await maakBetaling({
+        nr,
+        bedragIncl,
+        omschrijving: `${prod.naam} ${nr}`,
+        redirectUrl: `${test ? origin : SITE()}/bestelling-ontvangen/?nr=${nr}`,
+        webhookUrl: `${SITE()}/api/mollie/`,
+      });
+      const betaalUrl = p?._links?.checkout?.href;
+      if (!p?.id || !betaalUrl) throw new Error("Geen betaallink van Mollie ontvangen");
+      b0.mollieId = p.id;
+      b0.betaalstatus = p.status || "open";
+      await bewaarBestelling(b0);
+      await stuurMail({
+        aan: process.env.ORDER_EMAIL || process.env.NOTIFY_EMAIL,
+        antwoordAan: { email: d.email, name: `${d.voornaam} ${d.naam}` },
+        onderwerp: `${test ? "[TEST] " : ""}Bestelling ${nr}: ${prod.naam} · ${d.bedrijf} (betaling gestart)`,
+        html: `<h2>Nieuwe bestelling ${esc(nr)}${test ? " (testmodus)" : ""}</h2>
+          <p>De klant is doorgestuurd naar Mollie. U krijgt een tweede mail zodra de betaling binnen is; de klant krijgt dan automatisch toegang.</p>
+          ${bestelTabel(b0)}`,
+      });
+      await bewaarContact({ email: d.email, naam: d.voornaam, lijsten: ["BREVO_CUSTOMER_LIST_ID"], attributen: { MV_BRON: "bestelling", MV_PRODUCT: prod.naam } });
+      return Response.json({ ok: true, nr, betaalUrl });
+    } catch (e) {
+      console.error("Mollie-betaling niet gestart", nr, e.message);
+      b0.betaalstatus = "niet gestart";
+      await bewaarBestelling(b0).catch(() => {});
+      return Response.json({ ok: false, fout: "De betaling kon niet gestart worden. Probeer het straks opnieuw of mail ons uw bestelling." }, { status: 502 });
+    }
+  }
+
   if (heeftDatabase) {
-    await bewaarBestelling({ nr, product: b.product, ...d, bedragExcl, bedragIncl, status: "open", aangemaakt: new Date().toISOString() }).catch((e) => console.error("Bestelling niet bewaard", e.message));
+    await bewaarBestelling(b0).catch((e) => console.error("Bestelling niet bewaard", e.message));
   }
 
   // 1. Facturatiegegevens naar MASTER VALUE
-  const rij = (l, w) => `<tr><td style="padding:4px 12px 4px 0;color:#6b6760">${l}</td><td style="padding:4px 0"><b>${esc(w)}</b></td></tr>`;
   const intern = await stuurMail({
     aan: process.env.ORDER_EMAIL || process.env.NOTIFY_EMAIL,
     antwoordAan: { email: d.email, name: `${d.voornaam} ${d.naam}` },
     onderwerp: `Bestelling ${nr}: ${prod.naam} · ${d.bedrijf}`,
     html: `<h2>Nieuwe bestelling ${esc(nr)}</h2>
-      <table>${rij("Product", prod.naam)}${rij("Bedrag", `${euro(bedragExcl)} excl. btw · ${euro(bedragIncl)} incl. 21% btw`)}
-      ${rij("Naam", `${d.voornaam} ${d.naam}`)}${rij("E-mail", d.email)}${rij("Telefoon", d.telefoon || "—")}
-      ${rij("Bedrijf", d.bedrijf)}${rij("Btw-nummer", d.btw)}${rij("Adres", `${d.straat}, ${d.postcode} ${d.gemeente}, ${d.land}`)}
-      ${rij("Opmerking", d.opmerking || "—")}</table>
-      <p>Online betaling is nog niet actief: stuur de klant de betaalgegevens. Na betaling klikt u in het beheer bij deze bestelling op <b>Betaald → toegang geven</b>:
-      <a href="${esc(new URL(req.url).origin)}/beheer/">${esc(new URL(req.url).origin)}/beheer/</a></p>`,
+      ${bestelTabel(b0)}
+      <p>Online betaling is niet actief: stuur de klant de betaalgegevens. Na betaling klikt u in het beheer bij deze bestelling op <b>Betaald → toegang geven</b>:
+      <a href="${esc(origin)}/beheer/">${esc(origin)}/beheer/</a></p>`,
   });
   if (!intern.ok) {
     return Response.json({ ok: false, fout: "De bestelling kon niet verstuurd worden. Probeer opnieuw of mail ons." }, { status: 502 });

@@ -1,4 +1,6 @@
 import localFont from "next/font/local";
+import Meting from "@/src/site/Meting";
+import { GELDIGE_ID } from "@/src/site/meet";
 
 // Lettertypes staan in het project zelf (SIL Open Font License): geen verzoeken naar Google bij een bezoek.
 const kop = localFont({ src: "../src/fonts/montserrat.woff2", weight: "100 900", variable: "--f-kop", display: "swap" });
@@ -14,10 +16,16 @@ export const metadata = {
 
 export const viewport = { themeColor: "#2c2c2c" };
 
+// Alleen een Measurement ID (G-...) werkt; een GTM-... van Tag Manager niet.
+const GA_ID = String(process.env.GA_ID || "").trim();
+
 export default function RootLayout({ children }) {
   return (
     <html lang="nl-BE" className={`${kop.variable} ${tekst.variable}`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        {GELDIGE_ID.test(GA_ID) && <Meting id={GA_ID} />}
+      </body>
     </html>
   );
 }

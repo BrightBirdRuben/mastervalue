@@ -15,13 +15,14 @@ export default function Beheer() {
   const [nieuw, setNieuw] = useState({ bedrijf: "", contactnaam: "", email: "", product: "expert" });
   const [melding, setMelding] = useState("");
   const [bezig, setBezig] = useState("");
+  const [mollie, setMollie] = useState("");
 
   async function laad() {
     const r = await fetch("/api/beheer/scans", { cache: "no-store" });
     if (r.status === 401) return setStaat({ login: true });
     setStaat({ ...(await r.json()) });
     const b = await fetch("/api/beheer/bestellingen", { cache: "no-store" });
-    if (b.ok) setBest((await b.json()).bestellingen || []);
+    if (b.ok) { const j = await b.json(); setBest(j.bestellingen || []); setMollie(j.mollie || "uit"); }
   }
   useEffect(() => { laad(); }, []);
 
@@ -48,12 +49,26 @@ export default function Beheer() {
     laad();
   }
 
+  async function wisTest(nr) {
+    if (!confirm(`Testbestelling ${nr} en het bijhorende testdossier wissen?`)) return;
+    const r = await fetch(`/api/beheer/bestellingen/${nr}`, { method: "DELETE" });
+    const j = await r.json().catch(() => ({}));
+    setMelding(r.ok ? `Testbestelling ${nr} gewist.` : j.fout || "Wissen lukte niet.");
+    laad();
+  }
+
   async function afmelden() {
     await fetch("/api/beheer/login", { method: "DELETE" });
     setStaat({ login: true });
   }
 
-  const open = best.filter((b) => b.status === "open");
+  const open = best.filter((b) => b.status === "open" && !b.test);
+  const MOLLIE = {
+    live: ["gevalideerd", "Mollie: live. Klanten betalen online en krijgen automatisch toegang."],
+    test: ["ingediend", "Mollie: testmodus. Alleen u (aangemeld als beheerder) gaat langs Mollie; bezoekers bestellen zonder online betaling. Testbestellingen tellen niet mee en kunt u wissen."],
+    fout: ["", "Mollie: de sleutel in MOLLIE_API_KEY is ongeldig (geen live_ of test_). Bestellingen lopen zonder online betaling."],
+    uit: ["", "Mollie: niet ingesteld. Bestellingen lopen zonder online betaling; geef toegang met de knop bij de bestelling."],
+  };
 
   return (
     <>
@@ -69,6 +84,7 @@ export default function Beheer() {
             )}
             {melding && <p className="bh-melding">{melding}</p>}
 
+            {mollie && <p className="klein" style={{ marginTop: 16 }}><span className={`bh-status ${MOLLIE[mollie][0]}`}>{mollie === "fout" ? "Mollie: fout" : `Mollie: ${mollie}`}</span> {MOLLIE[mollie][1]}</p>}
             <h2 style={{ marginTop: 24 }}>Bestellingen {open.length > 0 && <span className="bh-status ingediend">{open.length} te betalen</span>}</h2>
             <table className="bh-tabel">
               <thead><tr><th>Bestelling</th><th>Klant</th><th>Facturatie</th><th>Bedrag</th><th>Status</th><th></th></tr></thead>
@@ -76,11 +92,11 @@ export default function Beheer() {
                 {best.length === 0 && <tr><td colSpan={6} className="klein">Nog geen bestellingen.</td></tr>}
                 {best.map((b) => (
                   <tr key={b.nr}>
-                    <td><b>{b.nr}</b><br /><span className="klein">{dt(b.aangemaakt)}</span></td>
+                    <td><b>{b.nr}</b>{b.test && <> <span className="bh-status ingediend">TEST</span></>}<br /><span className="klein">{dt(b.aangemaakt)}</span></td>
                     <td>{b.voornaam} {b.naam}<br /><span className="klein">{b.email}{b.telefoon && ` · ${b.telefoon}`}</span></td>
                     <td><b>{b.bedrijf}</b><br /><span className="klein">{b.btw}<br />{b.straat}, {b.postcode} {b.gemeente}</span>{b.opmerking && <div className="bh-opm">{b.opmerking}</div>}</td>
                     <td>€ {b.bedragExcl} excl.<br /><span className="klein">€ {b.bedragIncl} incl.</span></td>
-                    <td><span className={`bh-status ${b.status === "betaald" ? "gevalideerd" : ""}`}>{BSTATUS[b.status] || b.status}</span>{b.betaaldOp && <><br /><span className="klein">{dt(b.betaaldOp)}</span></>}</td>
+                    <td><span className={`bh-status ${b.status === "betaald" ? "gevalideerd" : ""}`}>{BSTATUS[b.status] || b.status}</span>{b.betaaldOp && <><br /><span className="klein">{dt(b.betaaldOp)}{b.betaaldVia === "mollie" ? " · Mollie" : ""}</span></>}{b.mollieId && b.status !== "betaald" && <><br /><span className="klein">Mollie: {b.betaalstatus || "open"}</span></>}</td>
                     <td style={{ whiteSpace: "nowrap" }}>
                       {b.status === "open" && (
                         <>
@@ -93,6 +109,7 @@ export default function Beheer() {
                       )}
                       {b.token && <a className="vs-link" href={`/beheer/${b.token}`}>Naar dossier</a>}
                       {b.status === "geannuleerd" && <button className="vs-link" onClick={() => bestelActie(b.nr, "open")}>Terugzetten</button>}
+                      {b.test && <><br /><button className="vs-link" onClick={() => wisTest(b.nr)}>Testbestelling wissen</button></>}
                     </td>
                   </tr>
                 ))}
